@@ -3,537 +3,1395 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>OWNER DASHBOARD — Kalcer Retail Cortex</title>
+  <title>Owner Dashboard — Kalcer Retail Cortex</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
   <style>
-    :root{
-      --bg:#071A17; --bg2:#0E2A25;
-      --card:rgba(7,26,23,.84); --card2:rgba(14,42,37,.95);
-      --stroke:rgba(159,229,216,.20); --stroke2:rgba(159,229,216,.34);
-      --text:#E6FFFA; --muted:rgba(230,255,250,.72); --muted2:rgba(230,255,250,.54);
-      --brandA:#10B981; --brandB:#34D399;
-      --shadow:0 16px 46px rgba(0,0,0,.45);
+    /* =====================================================
+       THEME: NIGHT NEON (BIRU DONGKER GRADASI)
+       ===================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --bg-gradient:
+        radial-gradient(900px 480px at 8% -10%, rgba(14, 165, 233, 0.20), transparent 60%),
+        radial-gradient(760px 420px at 92% 0%, rgba(124, 58, 237, 0.20), transparent 58%),
+        radial-gradient(900px 520px at 50% 100%, rgba(6, 182, 212, 0.12), transparent 62%),
+        linear-gradient(160deg, #050a18 0%, #091326 42%, #060d1d 100%);
+      --header-bg: rgba(7, 14, 30, 0.78);
+      --card-bg: linear-gradient(165deg, rgba(16, 27, 50, 0.86), rgba(10, 18, 36, 0.90));
+      --card-bg-solid: #0c162c;
+      --surface-2: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(56, 189, 248, 0.07);
+      --ink: #f1f5f9;
+      --ink-2: #94a3b8;
+      --ink-3: #64748b;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(56, 189, 248, 0.34);
+      --accent: #22d3ee;
+      --accent-2: #34d399;
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-glow: 0 0 22px rgba(34, 211, 238, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max: 1320px;
     }
-    html[data-theme="light"]{
-      --bg:#ECFDF5; --bg2:#F0FDF4;
-      --card:rgba(255,255,255,.92); --card2:rgba(255,255,255,.98);
-      --stroke:rgba(6,95,70,.14); --stroke2:rgba(6,95,70,.24);
-      --text:#042F2E; --muted:rgba(4,47,46,.74); --muted2:rgba(4,47,46,.56);
-      --shadow:0 12px 30px rgba(2,6,23,.10);
+
+    /* =====================================================
+       THEME: LIGHT (GRADASI VIOLET)
+       ===================================================== */
+    html[data-theme="light"] {
+      --bg-gradient:
+        radial-gradient(880px 480px at 6% -8%, rgba(168, 85, 247, 0.22), transparent 58%),
+        radial-gradient(760px 440px at 94% 4%, rgba(99, 102, 241, 0.20), transparent 58%),
+        radial-gradient(880px 520px at 50% 100%, rgba(232, 121, 249, 0.16), transparent 60%),
+        linear-gradient(160deg, #f5f3ff 0%, #ede9fe 48%, #f8f5ff 100%);
+      --header-bg: rgba(255, 255, 255, 0.78);
+      --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(248, 245, 255, 0.86));
+      --card-bg-solid: #ffffff;
+      --surface-2: rgba(109, 40, 217, 0.065);
+      --surface-hover: rgba(124, 58, 237, 0.06);
+      --ink: #1e1b4b;
+      --ink-2: #5b5486;
+      --ink-3: #8b85ad;
+      --line: rgba(109, 40, 217, 0.14);
+      --line-strong: rgba(124, 58, 237, 0.36);
+      --accent: #7c3aed;
+      --accent-2: #059669;
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.12);
+      --cyan-soft: rgba(14, 165, 233, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --pill-bg: rgba(109, 40, 217, 0.07);
+      --shadow-card: 0 10px 28px rgba(76, 29, 149, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-glow: 0 0 18px rgba(124, 58, 237, 0.14);
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(1000px 550px at 15% 0%, rgba(16,185,129,.22), transparent 55%),
-        radial-gradient(900px 500px at 85% 10%, rgba(34,211,238,.16), transparent 55%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
-      min-height:100vh; padding:16px 14px 70px;
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: color 0.25s ease;
     }
-    .wrap{max-width:1240px; margin:0 auto;}
-    header{
-      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
-      padding:16px 18px; border:1px solid var(--stroke); border-radius:20px;
-      background:var(--card); backdrop-filter:blur(12px); box-shadow:var(--shadow); margin-bottom:16px;
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-feature-settings: "tnum"; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 640px) { .container { padding: 0 12px; } }
+
+    /* =====================================================
+       HEADER / TOPBAR
+       ===================================================== */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    .brandTitle{
-      font-family:Orbitron,Inter,sans-serif; font-weight:800; font-size:1.18rem; letter-spacing:.06em;
-      background:linear-gradient(90deg,var(--brandB),var(--brandA));
-      -webkit-background-clip:text; background-clip:text; color:transparent;
+    .nav {
+      min-height: 68px; padding: 10px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brandSub{font-size:.82rem; color:var(--muted); margin-top:3px;}
-    .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
-    button, select, input{
-      font-family:inherit; border-radius:12px; border:1px solid var(--stroke2);
-      background:rgba(255,255,255,.06); color:var(--text);
-      padding:9px 13px; font-weight:700; font-size:.86rem; outline:none;
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto;
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      color: #fff; font-weight: 800; font-size: 13px; letter-spacing: -0.02em;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
     }
-    html[data-theme="light"] button, html[data-theme="light"] select, html[data-theme="light"] input{
-      background:rgba(2,6,23,.04);
+    .brand-eyebrow {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink-2);
     }
-    button{cursor:pointer; transition:.14s ease;}
-    button:hover{border-color:var(--brandB); transform:translateY(-1px);}
-    button:disabled{opacity:.55; cursor:not-allowed; transform:none;}
-    .btnPrimary{
-      background:linear-gradient(90deg,var(--brandB),var(--brandA)) !important;
-      color:#042F2E !important; border:none !important; font-weight:800;
+    .brand-title {
+      font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+      white-space: nowrap;
     }
-    .btnGhostLink{
-      display:inline-flex; align-items:center; gap:6px; text-decoration:none;
-      color:var(--text); border:1px solid var(--stroke2); background:rgba(255,255,255,.06);
-      padding:9px 13px; border-radius:12px; font-weight:700; font-size:.86rem;
+
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Theme Toggle Pill (Light | Night Neon) */
+    .theme-switch {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 4px; border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
     }
-    .btnGhostLink:hover{border-color:var(--brandB);}
-    .toolbar{
-      display:flex; justify-content:space-between; align-items:center;
-      flex-wrap:wrap; gap:10px; margin-bottom:16px;
+    .theme-opt {
+      border: none; background: transparent; color: var(--ink-2);
+      height: 30px; padding: 0 13px; border-radius: 999px;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
     }
-    .tabs{display:flex; gap:8px; flex-wrap:wrap;}
-    .tab.active{
-      background:linear-gradient(90deg,var(--brandB),var(--brandA)) !important;
-      color:#042F2E !important; border:none !important;
+    .theme-opt.active {
+      background: var(--card-bg-solid);
+      color: var(--ink);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
     }
-    .kpiGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px;}
-    @media(max-width:960px){.kpiGrid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:520px){.kpiGrid{grid-template-columns:1fr}}
-    .card{
-      border:1px solid var(--stroke); border-radius:20px; background:var(--card);
-      backdrop-filter:blur(10px); box-shadow:var(--shadow); padding:16px;
+    html[data-theme="dark"] .theme-opt.active[data-set-theme="dark"] {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.26), rgba(124, 58, 237, 0.28));
+      color: #67e8f9;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
     }
-    .kpiLabel{font-size:.74rem; color:var(--muted); text-transform:uppercase; font-weight:800; letter-spacing:.07em;}
-    .kpiVal{font-size:1.55rem; font-weight:900; margin-top:8px; color:var(--brandB);}
-    html[data-theme="light"] .kpiVal{color:#059669;}
-    .kpiSub{font-size:.8rem; color:var(--muted2); margin-top:4px;}
-    .catChips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
-    .chip{
-      font-size:.82rem; padding:7px 12px; border-radius:999px;
-      border:1px solid var(--stroke); background:var(--card);
+    html[data-theme="light"] .theme-opt.active[data-set-theme="light"] {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
     }
-    .chartGrid{display:grid; grid-template-columns:1.6fr 1fr; gap:12px; margin-bottom:16px;}
-    @media(max-width:960px){.chartGrid{grid-template-columns:1fr}}
-    .chartBox{height:290px; position:relative; margin-top:8px;}
-    .tableHead{
-      display:flex; justify-content:space-between; align-items:center;
-      flex-wrap:wrap; gap:10px; margin-bottom:12px;
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 13px; border-radius: 999px;
+      background: var(--pill-bg); border: 1px solid var(--line);
+      font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
     }
-    .tableWrap{overflow-x:auto;}
-    table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:860px;}
-    th, td{padding:11px 9px; border-bottom:1px solid var(--stroke); text-align:left; vertical-align:middle;}
-    th{color:var(--muted); text-transform:uppercase; font-size:.73rem; letter-spacing:.06em; font-weight:800;}
-    tbody tr:hover{background:rgba(52,211,153,.05);}
-    .badge{padding:4px 9px; border-radius:999px; font-size:.72rem; font-weight:800; display:inline-block;}
-    .b-CAT{background:rgba(52,211,153,.14); color:var(--brandB);}
-    html[data-theme="light"] .b-CAT{color:#047857;}
-    .b-SRC{background:rgba(56,189,248,.14); color:#7dd3fc;}
-    html[data-theme="light"] .b-SRC{color:#0369a1;}
-    a.linkProof{color:var(--brandB); font-weight:800; text-decoration:none;}
-    a.linkProof:hover{text-decoration:underline;}
-    .modalBg{
-      position:fixed; inset:0; background:rgba(0,0,0,.62); backdrop-filter:blur(8px);
-      display:none; align-items:center; justify-content:center; padding:14px; z-index:50;
+    .dot {
+      width: 7px; height: 7px; border-radius: 99px; background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
-    .modalBg.open{display:flex;}
-    .modal{
-      width:100%; max-width:480px; background:var(--card2);
-      border:1px solid var(--stroke2); border-radius:20px; box-shadow:var(--shadow); padding:20px;
+    .dot.loading { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .dot.error { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+
+    .btn {
+      appearance: none; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+      background: var(--pill-bg); color: var(--ink);
+      border: 1px solid var(--line);
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
     }
-    .modal h3{margin:0 0 14px; font-family:Orbitron,Inter,sans-serif; font-size:1rem;}
-    .field{display:grid; gap:6px; margin-bottom:12px;}
-    .field label{font-size:.74rem; color:var(--muted); font-weight:800; text-transform:uppercase;}
-    .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-    @media(max-width:480px){.row2{grid-template-columns:1fr}}
-    .toast{
-      position:fixed; bottom:18px; right:18px; padding:11px 16px; border-radius:14px;
-      background:var(--card2); border:1px solid var(--brandB); color:var(--text);
-      font-weight:700; font-size:.86rem; box-shadow:var(--shadow);
-      opacity:0; pointer-events:none; transform:translateY(10px); transition:.2s ease; z-index:100;
+    .btn:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-accent {
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
     }
-    .toast.show{opacity:1; transform:translateY(0);}
+    .btn-accent:hover { filter: brightness(1.08); border-color: transparent; }
+
+    /* =====================================================
+       MAIN & CARDS
+       ===================================================== */
+    main { padding: 22px 0 64px; display: grid; gap: 16px; }
+
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    @media (max-width: 1024px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .kpi-row { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--line-strong); }
+
+    .kpi { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .kpi-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-2);
+    }
+    .kpi-val {
+      font-size: clamp(22px, 2.3vw, 28px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);
+      font-feature-settings: "tnum";
+    }
+    .kpi-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--ink-2); font-weight: 500; }
+    .date-chip {
+      font-size: 10.5px; font-weight: 600; color: var(--ink-2);
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    /* =====================================================
+       CHARTS
+       ===================================================== */
+    .charts-row {
+      display: grid; grid-template-columns: 1.68fr 1fr; gap: 14px;
+    }
+    @media (max-width: 980px) { .charts-row { grid-template-columns: 1fr; } }
+
+    .panel-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .panel-title.normal { text-transform: none; font-size: 16px; letter-spacing: -0.02em; }
+    .panel-sub { margin: 3px 0 0; font-size: 12px; color: var(--ink-2); }
+    .panel-body { padding: 16px 20px 20px; }
+
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line); gap: 2px;
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--ink-2);
+      height: 28px; padding: 0 13px; border-radius: 999px;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .seg button.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(124, 58, 237, 0.30));
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    html[data-theme="light"] .seg button.active {
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      color: #fff; border-color: transparent;
+    }
+
+    .chart-box { position: relative; width: 100%; height: 265px; }
+    .chart-box.sm { height: 225px; }
+
+    /* =====================================================
+       GROWTH CARDS
+       ===================================================== */
+    .growth-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    @media (max-width: 1024px) { .growth-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .growth-row { grid-template-columns: 1fr; } }
+
+    .g-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .g-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .g-title {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .g-desc { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+    .g-badge {
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+    }
+    .g-badge.up { background: var(--emerald-soft); border-color: rgba(52, 211, 153, 0.35); color: var(--emerald); }
+    .g-badge.down { background: var(--rose-soft); border-color: rgba(251, 113, 133, 0.35); color: var(--rose); }
+    .g-stats { display: grid; gap: 6px; font-size: 12.5px; }
+    .g-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .g-line span:first-child { color: var(--ink-2); font-weight: 500; }
+    .g-line b { color: var(--ink); font-weight: 700; text-align: right; }
+
+    /* =====================================================
+       CLICK ANALYTICS (FT, PPT, PPS, SUEGEERRR)
+       ===================================================== */
+    .clicks-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    @media (max-width: 960px) { .clicks-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .clicks-grid { grid-template-columns: 1fr; } }
+
+    .click-card {
+      padding: 15px 16px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .click-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .click-name { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .click-pct { font-size: 11px; color: var(--ink-2); font-weight: 600; }
+    .click-num { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1; }
+    .click-bar { height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .click-bar > span { display: block; height: 100%; border-radius: 99px; transition: width 0.45s ease; }
+
+    /* =====================================================
+       TABLE TRANSAKSI
+       ===================================================== */
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      height: 36px; width: 240px; padding: 0 14px;
+      border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--ink);
+      font-family: inherit; font-size: 12.5px; font-weight: 500; outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .search-input::placeholder { color: var(--ink-3); }
+    .search-input:focus { border-color: var(--line-strong); }
+    @media (max-width: 640px) { .search-input { width: 100%; flex: 1; min-width: 170px; } }
+
+    .table-wrap { overflow-x: auto; max-height: 540px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 12.5px; }
+    th {
+      position: sticky; top: 0; z-index: 2;
+      text-align: left; padding: 12px 14px;
+      font-size: 11px; font-weight: 700; color: var(--ink-2);
+      background: var(--card-bg-solid);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 13px 14px; border-bottom: 1px solid var(--line);
+      vertical-align: top; color: var(--ink);
+    }
+    tbody tr { cursor: pointer; transition: background 0.14s ease; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .cov-pill {
+      display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+    }
+    .cov-pill.has { background: var(--cyan-soft); border-color: rgba(34, 211, 238, 0.35); color: var(--accent); }
+
+    .view-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: var(--ink); font-size: 11.5px; font-weight: 700;
+      text-decoration: none; white-space: nowrap; transition: all 0.16s ease;
+    }
+    .view-btn:hover { border-color: var(--line-strong); background: var(--cyan-soft); color: var(--accent); }
+
+    .ringkasan-cell {
+      white-space: pre-line; line-height: 1.45; color: var(--ink-2);
+      max-width: 300px; font-size: 12px;
+    }
+    .empty { padding: 40px 20px; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+    /* Modal */
+    .overlay {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; max-height: 90vh;
+      background: var(--card-bg-solid); border: 1px solid var(--line-strong);
+      border-radius: 18px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+    .modal-body { padding: 20px; overflow: auto; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .meta-item label {
+      display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px;
+    }
+    .meta-item div { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .pre-box {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+      padding: 13px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px;
+      white-space: pre-wrap; word-break: break-word; color: var(--ink-2); line-height: 1.55;
+    }
+    .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--line);
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; padding: 6px 2px 0;
+      font-size: 11.5px; color: var(--ink-3);
+    }
   </style>
 </head>
 <body>
-<div class="wrap">
+
+  <!-- HEADER -->
   <header>
-    <div>
-      <div class="brandTitle">KALCER CASHFLOW — OWNER</div>
-      <div class="brandSub">Pantau Omzet Harian, Mingguan, Bulanan, Tahunan & Bukti TF</div>
-    </div>
-    <div class="controls">
-      <a class="btnGhostLink" href="https://docs.google.com/spreadsheets/d/1UM-5PZx8kadLMBe3iMp2x0clMJ2irSUJ94dxq-76izU/edit" target="_blank" rel="noopener">📊 Google Sheets</a>
-      <button id="btnManual" class="btnPrimary">+ Catat Order Manual</button>
-      <button id="btnRefresh">↻ Refresh</button>
-      <button id="btnTheme" title="Ganti Tema">🌓</button>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">KRC</div>
+          <div>
+            <div class="brand-eyebrow">Owner Dashboard</div>
+            <div class="brand-title">Retail Cortex • Income Monitor</div>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <!-- Toggle Light Violet | Night Neon Dark Blue -->
+          <div class="theme-switch" role="group" aria-label="Pilih tema">
+            <button type="button" class="theme-opt" data-set-theme="light">☀ Light</button>
+            <button type="button" class="theme-opt active" data-set-theme="dark">⚡ Night Neon</button>
+          </div>
+
+          <div class="pill">
+            <span class="dot" id="syncDot"></span>
+            <span id="syncTxt">Connected</span>
+          </div>
+
+          <div class="pill mono">
+            <span style="color:var(--ink-3);font-family:Inter,sans-serif;font-weight:600">Last sync</span>
+            <span id="lastSync">-</span>
+          </div>
+
+          <button type="button" class="btn btn-accent" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <div class="toolbar">
-    <div class="tabs" id="periodTabs">
-      <button class="tab active" data-p="harian">Harian</button>
-      <button class="tab" data-p="mingguan">Mingguan</button>
-      <button class="tab" data-p="bulanan">Bulanan</button>
-      <button class="tab" data-p="tahunan">Tahunan</button>
-      <button class="tab" data-p="semua">Semua</button>
-    </div>
-    <select id="filterCat">
-      <option value="ALL">Semua Kategori</option>
-      <option value="MEMBER">MEMBER</option>
-      <option value="DESIGN AREA">DESIGN AREA</option>
-      <option value="JOKI FT">JOKI FT</option>
-      <option value="PPT">PPT</option>
-      <option value="COACHING">COACHING</option>
-      <option value="LAINNYA">LAINNYA</option>
-    </select>
-  </div>
+  <main class="container">
 
-  <div class="kpiGrid">
-    <div class="card">
-      <div class="kpiLabel">Total Omzet</div>
-      <div class="kpiVal" id="kpiTotal">Rp0</div>
-      <div class="kpiSub" id="kpiTotalCount">0 transaksi</div>
-    </div>
-    <div class="card">
-      <div class="kpiLabel">Omzet Member</div>
-      <div class="kpiVal" id="kpiMember">Rp0</div>
-      <div class="kpiSub" id="kpiMemberCount">0 order member</div>
-    </div>
-    <div class="card">
-      <div class="kpiLabel">Omzet Design Area</div>
-      <div class="kpiVal" id="kpiArea">Rp0</div>
-      <div class="kpiSub" id="kpiAreaCount">0 order design</div>
-    </div>
-    <div class="card">
-      <div class="kpiLabel">Omzet Joki FT</div>
-      <div class="kpiVal" id="kpiJoki">Rp0</div>
-      <div class="kpiSub" id="kpiJokiCount">0 order joki FT</div>
-    </div>
-  </div>
-
-  <div class="catChips" id="catSummary"></div>
-
-  <div class="chartGrid">
-    <div class="card">
-      <div class="kpiLabel">Grafik Tren Omzet</div>
-      <div class="chartBox"><canvas id="trendChart"></canvas></div>
-    </div>
-    <div class="card">
-      <div class="kpiLabel">Komposisi Omzet per Kategori</div>
-      <div class="chartBox"><canvas id="catChart"></canvas></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="tableHead">
-      <div class="kpiLabel">Riwayat Transaksi Masuk</div>
-      <input id="searchBox" placeholder="Cari nama / Order ID / detail..." style="min-width:240px;">
-    </div>
-    <div class="tableWrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Tanggal</th>
-            <th>Order ID</th>
-            <th>Nama</th>
-            <th>Kategori</th>
-            <th>Detail</th>
-            <th>Qty</th>
-            <th>Total</th>
-            <th>Metode</th>
-            <th>Bukti TF</th>
-            <th>Sumber</th>
-          </tr>
-        </thead>
-        <tbody id="txBody">
-          <tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Memuat data dari Google Sheets...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<!-- Modal Input Manual Owner -->
-<div class="modalBg" id="manualModal">
-  <div class="modal">
-    <h3>CATAT ORDER MANUAL</h3>
-    <div class="field">
-      <label>Nama Pemesan</label>
-      <input id="mn_nama" placeholder="Contoh: Budi - Toko 2G44">
-    </div>
-    <div class="row2">
-      <div class="field">
-        <label>Kategori</label>
-        <select id="mn_kat">
-          <option value="JOKI FT">JOKI FT</option>
-          <option value="MEMBER">MEMBER</option>
-          <option value="DESIGN AREA">DESIGN AREA</option>
-          <option value="PPT">PPT</option>
-          <option value="COACHING">COACHING</option>
-          <option value="LAINNYA">LAINNYA</option>
-        </select>
+    <!-- ROW 1: REVENUE KPI -->
+    <section class="kpi-row">
+      <div class="card kpi">
+        <div class="kpi-label">Revenue Today</div>
+        <div class="kpi-val" id="revToday">Rp 0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub">Omset hari ini</span>
+          <span class="date-chip mono" id="dtToday">-</span>
+        </div>
       </div>
-      <div class="field">
-        <label>Metode Pembayaran</label>
-        <select id="mn_metode">
-          <option value="QRIS">QRIS</option>
-          <option value="TRANSFER">TRANSFER</option>
-          <option value="E-WALLET">E-WALLET</option>
-        </select>
+      <div class="card kpi">
+        <div class="kpi-label">Revenue Week</div>
+        <div class="kpi-val" id="revWeek">Rp 0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub">7 hari terakhir</span>
+          <span class="date-chip mono" id="dtWeek">-</span>
+        </div>
       </div>
-    </div>
-    <div class="row2">
-      <div class="field">
-        <label>Qty</label>
-        <input id="mn_qty" type="number" min="1" value="1">
+      <div class="card kpi">
+        <div class="kpi-label">Revenue MTD</div>
+        <div class="kpi-val" id="revMTD">Rp 0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub">Bulan berjalan</span>
+          <span class="date-chip mono" id="dtMTD">-</span>
+        </div>
       </div>
-      <div class="field">
-        <label>Total (Rp)</label>
-        <input id="mn_total" type="number" min="0" placeholder="Contoh: 50000">
+      <div class="card kpi">
+        <div class="kpi-label">Revenue YTD</div>
+        <div class="kpi-val" id="revYTD">Rp 0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub">Tahun berjalan</span>
+          <span class="date-chip mono" id="dtYTD">-</span>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <label>Detail Order</label>
-      <input id="mn_detail" placeholder="Contoh: Joki FT Periode Desember">
-    </div>
-    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-      <button id="mn_cancel" type="button">Batal</button>
-      <button id="mn_save" type="button" class="btnPrimary">Simpan Omzet</button>
+    </section>
+
+    <!-- ROW 2: QTY KPI -->
+    <section class="kpi-row">
+      <div class="card kpi">
+        <div class="kpi-label">Qty Total Today</div>
+        <div class="kpi-val" id="qtyToday">0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub" id="qtyTodaySub">NM: 0 • Cov: 0</span>
+          <span class="date-chip mono" id="dtToday2">-</span>
+        </div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Qty Total Week</div>
+        <div class="kpi-val" id="qtyWeek">0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub" id="qtyWeekSub">NM: 0 • Cov: 0</span>
+          <span class="date-chip mono" id="dtWeek2">-</span>
+        </div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Qty Total MTD</div>
+        <div class="kpi-val" id="qtyMTD">0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub" id="qtyMTDSub">NM: 0 • Cov: 0</span>
+          <span class="date-chip mono" id="dtMTD2">-</span>
+        </div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Qty Total YTD</div>
+        <div class="kpi-val" id="qtyYTD">0</div>
+        <div class="kpi-foot">
+          <span class="kpi-sub" id="qtyYTDSub">NM: 0 • Cov: 0</span>
+          <span class="date-chip mono" id="dtYTD2">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: CHARTS (REVENUE & QTY TREND + TRANSAKSI BAR) -->
+    <section class="charts-row">
+      <div class="card">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Revenue & Qty Trend</h2>
+          </div>
+          <div class="seg" id="trendSeg">
+            <button type="button" class="active" data-range="week">Week</button>
+            <button type="button" data-range="month">Month</button>
+            <button type="button" data-range="year">Year</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="chart-box"><canvas id="comboChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <h2 class="panel-title">Transaksi (Bar)</h2>
+          <span class="mono" style="font-size:11.5px;color:var(--ink-2)" id="trxDaysLbl">Data hari: 0</span>
+        </div>
+        <div class="panel-body">
+          <div class="chart-box"><canvas id="trxBarChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: GROWTH CARDS -->
+    <section class="growth-row">
+      <div class="card g-card">
+        <div class="g-top">
+          <div>
+            <div class="g-title">Growth Harian</div>
+            <div class="g-desc">Hari ini vs kemarin</div>
+          </div>
+          <span class="g-badge mono" id="gDayBadge">0%</span>
+        </div>
+        <div class="g-stats">
+          <div class="g-line"><span>Revenue</span><b class="mono" id="gDayRev">Rp 0</b></div>
+          <div class="g-line"><span>Qty</span><b class="mono" id="gDayQty">0</b></div>
+          <div class="g-line"><span>Transaksi</span><b class="mono" id="gDayTrx">0</b></div>
+        </div>
+      </div>
+
+      <div class="card g-card">
+        <div class="g-top">
+          <div>
+            <div class="g-title">Growth Mingguan</div>
+            <div class="g-desc">7 hari ini vs 7 hari lalu</div>
+          </div>
+          <span class="g-badge mono" id="gWeekBadge">0%</span>
+        </div>
+        <div class="g-stats">
+          <div class="g-line"><span>Revenue</span><b class="mono" id="gWeekRev">Rp 0</b></div>
+          <div class="g-line"><span>Qty</span><b class="mono" id="gWeekQty">0</b></div>
+          <div class="g-line"><span>Transaksi</span><b class="mono" id="gWeekTrx">0</b></div>
+        </div>
+      </div>
+
+      <div class="card g-card">
+        <div class="g-top">
+          <div>
+            <div class="g-title">Growth Bulanan</div>
+            <div class="g-desc">Bulan ini vs bulan lalu</div>
+          </div>
+          <span class="g-badge mono" id="gMonthBadge">0%</span>
+        </div>
+        <div class="g-stats">
+          <div class="g-line"><span>Revenue</span><b class="mono" id="gMonthRev">Rp 0</b></div>
+          <div class="g-line"><span>Qty</span><b class="mono" id="gMonthQty">0</b></div>
+          <div class="g-line"><span>Transaksi</span><b class="mono" id="gMonthTrx">0</b></div>
+        </div>
+      </div>
+
+      <div class="card g-card">
+        <div class="g-top">
+          <div>
+            <div class="g-title">Growth Tahunan</div>
+            <div class="g-desc">Tahun ini vs tahun lalu</div>
+          </div>
+          <span class="g-badge mono" id="gYearBadge">0%</span>
+        </div>
+        <div class="g-stats">
+          <div class="g-line"><span>Revenue</span><b class="mono" id="gYearRev">Rp 0</b></div>
+          <div class="g-line"><span>Qty</span><b class="mono" id="gYearQty">0</b></div>
+          <div class="g-line"><span>Transaksi</span><b class="mono" id="gYearTrx">0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 5: GROWTH TREND -->
+    <section class="card">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title normal">Growth Trend</h2>
+          <p class="panel-sub">Perubahan harian (%) pada range chart yang dipilih</p>
+        </div>
+        <div class="seg" id="growthSeg">
+          <button type="button" class="active" data-range="week">Week</button>
+          <button type="button" data-range="month">Month</button>
+          <button type="button" data-range="year">Year</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="chart-box sm"><canvas id="growthLineChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ROW 6: KLIK KONSULTASI (FT, PPT, PPS, SUEGEERRR) -->
+    <section class="card">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Klik Konsultasi (Non-Checkout)</h2>
+          <p class="panel-sub">Jumlah klik tombol konsultasi WhatsApp pada layanan FT, PPT, PPS & Suegeerrr.</p>
+        </div>
+        <span class="date-chip mono" id="totalClicksChip">Total klik: 0</span>
+      </div>
+      <div class="panel-body">
+        <div class="clicks-grid" id="clickGrid"></div>
+      </div>
+    </section>
+
+    <!-- ROW 7: TRANSAKSI TERBARU TABLE -->
+    <section class="card">
+      <div class="panel-head">
+        <h2 class="panel-title">Transaksi Terbaru</h2>
+        <div class="toolbar">
+          <div class="seg" id="filterSeg">
+            <button type="button" class="active" data-filter="ALL">Semua</button>
+            <button type="button" data-filter="MEMBER">Member</button>
+            <button type="button" data-filter="AREA">Coverage</button>
+          </div>
+          <input type="search" class="search-input" id="searchInput" placeholder="Cari nama / order / metode...">
+          <button type="button" class="btn" id="exportBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu (WIB)</th>
+              <th>No Order</th>
+              <th>Nama</th>
+              <th>Metode</th>
+              <th>Qty NM</th>
+              <th>Rp</th>
+              <th>Coverage</th>
+              <th>Bukti</th>
+              <th>Ringkasan</th>
+            </tr>
+          </thead>
+          <tbody id="orderBody">
+            <tr><td colspan="9" class="empty">Memuat data transaksi...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Kalcer Retail Cortex • Owner Income Monitor</span>
+      <span class="mono">ALL QRIS • GOOGLE SHEETS SYNC</span>
+    </footer>
+  </main>
+
+  <!-- MODAL DETAIL ORDER -->
+  <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Detail Transaksi</h3>
+        <button type="button" class="btn" id="modalCloseBtn" style="height:32px;padding:0 11px">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta-grid">
+          <div class="meta-item"><label>No Order</label><div class="mono" id="mOrder">-</div></div>
+          <div class="meta-item"><label>Waktu (WIB)</label><div id="mWaktu">-</div></div>
+          <div class="meta-item"><label>Nama Pemesan</label><div id="mNama">-</div></div>
+          <div class="meta-item"><label>Nominal</label><div class="mono" id="mNominal">Rp 0</div></div>
+        </div>
+        <label style="display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Ringkasan Order</label>
+        <div class="pre-box" id="mRingkasan">-</div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="mCopyBtn">Salin Detail</button>
+        <a class="btn btn-accent" id="mBuktiLink" href="#" target="_blank" rel="noopener">View Bukti ↗</a>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
+  <script>
+    // =====================================================
+    // =================== KONFIGURASI =====================
+    // =====================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVYtlHNmyZzQk4NZRT1onJPEFD1eNmt37fjffka0BJ0UNob03bFcyGovzQ4wKkVhgnKQ/exec";
 
-<script>
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxItkIiKwZx1XK5ISfovUvOmGP53cNuw52C7t-2fVSlYzzdHI5f3QTfMtFfYn0514k/exec";
+    const DEFAULT_CLICKS = [
+      "Jasa Pengerjaan FT",
+      "Buat PPT",
+      "Modul Anti Flop PPS",
+      "Modul Anti Flop Suegeerrr"
+    ];
 
-let ALL_DATA = [];
-let CUR_PERIOD = "harian";
-let trendChartInst = null;
-let catChartInst = null;
+    let parsedOrders = [];
+    let filteredOrders = [];
+    let rawClicks = {};
+    let currentFilter = "ALL";
+    let searchQuery = "";
+    let chartRange = "week";
+    let activeOrder = null;
 
-const $ = s => document.querySelector(s);
-const fmtIDR = n => "Rp" + Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-const esc = str => String(str || "").replace(/[&<>"']/g, m => ({"&":"&","<":"<",">":">",'"':""","'":"'"}[m]));
+    let comboChart = null;
+    let trxBarChart = null;
+    let growthLineChart = null;
 
-function showToast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
-}
-
-(function initTheme(){
-  const saved = localStorage.getItem("kalcer_owner_theme") || "dark";
-  document.documentElement.setAttribute("data-theme", saved);
-  $("#btnTheme").addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("kalcer_owner_theme", next);
-    renderAll();
-  });
-})();
-
-async function loadData() {
-  $("#btnRefresh").disabled = true;
-  $("#txBody").innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Memuat data dari Google Sheets...</td></tr>`;
-  try {
-    const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now());
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || "Respons tidak valid");
-    ALL_DATA = Array.isArray(json.data) ? json.data : [];
-    renderAll();
-  } catch (e) {
-    $("#txBody").innerHTML = `<tr><td colspan="10" style="text-align:center;color:#fca5a5;padding:24px;">Gagal memuat data: ${esc(e.message)}</td></tr>`;
-  } finally {
-    $("#btnRefresh").disabled = false;
-  }
-}
-
-function inPeriod(dateStr, period) {
-  if (period === "semua") return true;
-  const d = new Date(dateStr);
-  if (isNaN(d)) return true;
-  const now = new Date();
-  if (period === "harian") return d.toDateString() === now.toDateString();
-  if (period === "mingguan") {
-    const diffDays = (now - d) / (1000 * 60 * 60 * 24);
-    return diffDays >= -1 && diffDays <= 7;
-  }
-  if (period === "bulanan") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-  if (period === "tahunan") return d.getFullYear() === now.getFullYear();
-  return true;
-}
-
-function renderAll() {
-  const catFilter = $("#filterCat").value;
-  const q = ($("#searchBox").value || "").toLowerCase().trim();
-
-  const filtered = ALL_DATA.filter(r => {
-    if (!inPeriod(r.tanggal, CUR_PERIOD)) return false;
-    if (catFilter !== "ALL" && r.kategori !== catFilter) return false;
-    if (q) {
-      const hay = `${r.orderId} ${r.nama} ${r.kategori} ${r.detail} ${r.metode}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  let sumAll = 0, cntAll = 0;
-  let sumMember = 0, cntMember = 0;
-  let sumArea = 0, cntArea = 0;
-  let sumJoki = 0, cntJoki = 0;
-  const catMap = {};
-  const trendMap = {};
-
-  filtered.forEach(r => {
-    const tot = Number(r.total) || 0;
-    sumAll += tot; cntAll++;
-    catMap[r.kategori] = (catMap[r.kategori] || 0) + tot;
-
-    if (r.kategori === "MEMBER") { sumMember += tot; cntMember++; }
-    if (r.kategori === "DESIGN AREA") { sumArea += tot; cntArea++; }
-    if (r.kategori === "JOKI FT") { sumJoki += tot; cntJoki++; }
-
-    const d = new Date(r.tanggal);
-    let key = "-";
-    if (!isNaN(d)) {
-      if (CUR_PERIOD === "harian") key = String(d.getHours()).padStart(2, "0") + ":00";
-      else if (CUR_PERIOD === "tahunan") key = d.toLocaleString("id-ID", { month: "short" });
-      else key = d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
-    }
-    trendMap[key] = (trendMap[key] || 0) + tot;
-  });
-
-  $("#kpiTotal").textContent = fmtIDR(sumAll);
-  $("#kpiTotalCount").textContent = `${cntAll} transaksi`;
-  $("#kpiMember").textContent = fmtIDR(sumMember);
-  $("#kpiMemberCount").textContent = `${cntMember} order member`;
-  $("#kpiArea").textContent = fmtIDR(sumArea);
-  $("#kpiAreaCount").textContent = `${cntArea} order design`;
-  $("#kpiJoki").textContent = fmtIDR(sumJoki);
-  $("#kpiJokiCount").textContent = `${cntJoki} order joki FT`;
-
-  const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
-  $("#catSummary").innerHTML = cats.length
-    ? cats.map(([k, v]) => `<div class="chip"><b>${esc(k)}:</b> ${fmtIDR(v)}</div>`).join("")
-    : `<div class="chip" style="color:var(--muted)">Belum ada transaksi pada filter ini</div>`;
-
-  if (filtered.length === 0) {
-    $("#txBody").innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada transaksi pada filter ini.</td></tr>`;
-  } else {
-    $("#txBody").innerHTML = filtered.map(r => {
-      const dt = new Date(r.tanggal);
-      const tgl = isNaN(dt)
-        ? esc(r.tanggal)
-        : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit" });
-      const bukti = (r.buktiUrl && r.buktiUrl.startsWith("http"))
-        ? `<a class="linkProof" href="${esc(r.buktiUrl)}" target="_blank" rel="noopener">Lihat Bukti</a>`
-        : "-";
-      return `<tr>
-        <td style="white-space:nowrap">${tgl}</td>
-        <td><b>${esc(r.orderId)}</b></td>
-        <td>${esc(r.nama)}</td>
-        <td><span class="badge b-CAT">${esc(r.kategori)}</span></td>
-        <td style="max-width:240px;white-space:pre-line">${esc(r.detail)}</td>
-        <td>${Number(r.qty) || 1}</td>
-        <td style="white-space:nowrap"><b>${fmtIDR(r.total)}</b></td>
-        <td>${esc(r.metode)}</td>
-        <td style="white-space:nowrap">${bukti}</td>
-        <td><span class="badge b-SRC">${esc(r.sumber || "WEB")}</span></td>
-      </tr>`;
-    }).join("");
-  }
-
-  renderCharts(trendMap, catMap);
-}
-
-function renderCharts(trendMap, catMap) {
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  const tickColor = isLight ? "#042F2E" : "#9fe5d8";
-  const gridColor = isLight ? "rgba(6,95,70,.10)" : "rgba(159,229,216,.10)";
-  const legendColor = isLight ? "#042F2E" : "#E6FFFA";
-
-  const tLabels = Object.keys(trendMap).reverse();
-  const tVals = tLabels.map(k => trendMap[k]);
-  if (trendChartInst) trendChartInst.destroy();
-  trendChartInst = new Chart($("#trendChart"), {
-    type: "bar",
-    data: {
-      labels: tLabels.length ? tLabels : ["Belum ada data"],
-      datasets: [{ label: "Omzet (Rp)", data: tVals.length ? tVals : [0], backgroundColor: "#10B981", borderRadius: 8 }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { labels: { color: legendColor } } },
-      scales: {
-        x: { ticks: { color: tickColor }, grid: { color: gridColor } },
-        y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+    // =====================================================
+    // ============== THEME TOGGLE (DUAL PILL) =============
+    // =====================================================
+    function applyTheme(theme) {
+      const t = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      document.querySelectorAll(".theme-opt").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setTheme === t);
+      });
+      try { localStorage.setItem("krc_owner_theme", t); } catch {}
+      if (parsedOrders.length || typeof Chart !== "undefined") {
+        renderCharts();
       }
     }
-  });
 
-  const cLabels = Object.keys(catMap);
-  const cVals = cLabels.map(k => catMap[k]);
-  if (catChartInst) catChartInst.destroy();
-  catChartInst = new Chart($("#catChart"), {
-    type: "doughnut",
-    data: {
-      labels: cLabels.length ? cLabels : ["Belum ada data"],
-      datasets: [{
-        data: cVals.length ? cVals : [1],
-        backgroundColor: ["#10B981", "#38bdf8", "#f59e0b", "#a855f7", "#fb7185", "#64748b"],
-        borderWidth: 0
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: "bottom", labels: { color: legendColor } } }
-    }
-  });
-}
-
-document.querySelectorAll("#periodTabs .tab").forEach(b => {
-  b.addEventListener("click", () => {
-    document.querySelectorAll("#periodTabs .tab").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    CUR_PERIOD = b.dataset.p;
-    renderAll();
-  });
-});
-$("#filterCat").addEventListener("change", renderAll);
-$("#searchBox").addEventListener("input", renderAll);
-$("#btnRefresh").addEventListener("click", loadData);
-
-$("#btnManual").addEventListener("click", () => $("#manualModal").classList.add("open"));
-$("#mn_cancel").addEventListener("click", () => $("#manualModal").classList.remove("open"));
-$("#manualModal").addEventListener("click", e => {
-  if (e.target === $("#manualModal")) $("#manualModal").classList.remove("open");
-});
-
-$("#mn_save").addEventListener("click", async () => {
-  const payload = {
-    action: "createOrder",
-    orderId: "MNL-" + Date.now().toString().slice(-6),
-    buyer: $("#mn_nama").value.trim(),
-    kategori: $("#mn_kat").value,
-    status: "LUNAS",
-    qty: Math.max(1, Number($("#mn_qty").value) || 1),
-    total: Number($("#mn_total").value) || 0,
-    payMethod: $("#mn_metode").value,
-    detail: $("#mn_detail").value.trim() || "-",
-    source: "MANUAL"
-  };
-  if (!payload.buyer || !payload.total) {
-    alert("Nama Pemesan dan Total (Rp) wajib diisi.");
-    return;
-  }
-  const btn = $("#mn_save");
-  btn.disabled = true;
-  btn.textContent = "Menyimpan...";
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify(payload)
+    document.querySelectorAll(".theme-opt").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
     });
-    $("#manualModal").classList.remove("open");
-    $("#mn_nama").value = ""; $("#mn_total").value = ""; $("#mn_qty").value = "1"; $("#mn_detail").value = "";
-    showToast("Omzet manual berhasil dicatat!");
-    setTimeout(loadData, 1400);
-  } catch (e) {
-    alert("Gagal menyimpan: " + e.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Simpan Omzet";
-  }
-});
 
-loadData();
-</script>
+    let initTheme = "dark";
+    try { initTheme = localStorage.getItem("krc_owner_theme") || "dark"; } catch {}
+    applyTheme(initTheme);
+
+    // =====================================================
+    // ==================== HELPERS ========================
+    // =====================================================
+    const rp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
+    const num = (n) => Math.round(Number(n || 0)).toLocaleString("id-ID");
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({
+      "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+    })[m]);
+
+    function dayKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function shortDate(d) {
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function fmtWaktuWIB(d) {
+      if (!d || isNaN(d.getTime())) return "-";
+      const tgl = d.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const jam = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return `${tgl}\n${jam} (WIB)`;
+    }
+
+    // Parsing otomatis nominal Rp, Qty Member (NM), dan Coverage (Cov) dari teks Ringkasan
+    function parseOrder(o) {
+      const text = String(o.ringkasan || "");
+      const lower = text.toLowerCase();
+
+      // Nominal Rp
+      let amount = Number(o.total || o.rp || 0);
+      if (!amount) {
+        const mTotal = text.match(/TOTAL\s*(?:RP\.?|:)\s*(?:Rp\.?\s*)?([\d.,]+)/i);
+        if (mTotal) {
+          amount = parseInt(mTotal[1].replace(/[^\d]/g, ""), 10) || 0;
+        }
+      }
+
+      // Qty New Member Fresh
+      let nmQty = 0;
+      const isMember = lower.includes("new member fresh");
+      const isArea = lower.includes("design area coverage") || lower.includes("area coverage");
+
+      if (isMember) {
+        // Pola: "Qty: 15" atau "JUMLAH QTY MEMBER : 1"
+        const matchesQty = [...text.matchAll(/(?:jumlah\s*qty\s*member|qty)\s*[:=]\s*(\d+)/gi)];
+        if (matchesQty.length) {
+          nmQty = matchesQty.reduce((s, m) => s + (parseInt(m[1], 10) || 0), 0);
+        } else {
+          // Fallback: "New Member Fresh x1"
+          const mX = [...text.matchAll(/new member fresh\s*x\s*(\d+)/gi)];
+          nmQty = mX.reduce((s, m) => s + (parseInt(m[1], 10) || 0), 0) || 1;
+        }
+      }
+
+      // Qty Area Coverage
+      let covQty = 0;
+      if (isArea) {
+        const mCov = [...text.matchAll(/design area coverage\s*x\s*(\d+)/gi)];
+        covQty = mCov.length ? mCov.reduce((s, m) => s + (parseInt(m[1], 10) || 0), 0) : 1;
+      }
+
+      const d = new Date(o.waktu);
+      return {
+        waktuRaw: o.waktu,
+        date: isNaN(d.getTime()) ? null : d,
+        day: isNaN(d.getTime()) ? null : dayKey(d),
+        order: String(o.order || ""),
+        nama: String(o.nama || "-"),
+        metode: String(o.metode || "QRIS"),
+        ringkasan: text,
+        buktiUrl: String(o.buktiUrl || ""),
+        amount,
+        nmQty,
+        covQty,
+        totalQty: nmQty + covQty,
+        hasMember: nmQty > 0 || isMember,
+        hasArea: covQty > 0 || isArea
+      };
+    }
+
+    function setSyncState(state, text) {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncTxt");
+      dot.className = "dot" + (state === "ok" ? "" : ` ${state}`);
+      txt.textContent = text;
+    }
+
+    // =====================================================
+    // =============== AGGREGASI KPI & GROWTH ==============
+    // =====================================================
+    function sumRange(list, start, end) {
+      let rev = 0, nm = 0, cov = 0, trx = 0;
+      for (const o of list) {
+        if (!o.date) continue;
+        if (o.date >= start && o.date <= end) {
+          rev += o.amount;
+          nm += o.nmQty;
+          cov += o.covQty;
+          trx++;
+        }
+      }
+      return { rev, nm, cov, qty: nm + cov, trx };
+    }
+
+    function renderGrowthBadge(id, cur, prev) {
+      const el = document.getElementById(id);
+      if (prev <= 0 && cur <= 0) {
+        el.className = "g-badge mono";
+        el.textContent = "—";
+        return;
+      }
+      if (prev <= 0 && cur > 0) {
+        el.className = "g-badge up mono";
+        el.textContent = "+100%";
+        return;
+      }
+      const pct = ((cur - prev) / prev) * 100;
+      const diff = cur - prev;
+      const sign = pct >= 0 ? "+" : "";
+      el.className = "g-badge mono " + (pct >= 0 ? "up" : "down");
+      el.textContent = `${sign}${pct.toFixed(1)}% (${diff >= 0 ? "+" : "-"}${rp(Math.abs(diff))})`;
+    }
+
+    function renderKPIs() {
+      const valid = parsedOrders.filter(o => o.hasMember || o.hasArea);
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+      const yestStart = new Date(todayStart); yestStart.setDate(yestStart.getDate() - 1);
+      const yestEnd = new Date(todayEnd); yestEnd.setDate(yestEnd.getDate() - 1);
+
+      const weekStart = new Date(todayStart); weekStart.setDate(weekStart.getDate() - 6);
+      const prevWeekStart = new Date(weekStart); prevWeekStart.setDate(prevWeekStart.getDate() - 7);
+      const prevWeekEnd = new Date(weekStart); prevWeekEnd.setMilliseconds(-1);
+
+      const mtdStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+      const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1, 0, 0, 0, 0);
+      const prevMonthEnd = new Date(mtdStart); prevMonthEnd.setMilliseconds(-1);
+
+      const ytdStart = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
+      const prevYearStart = new Date(now.getFullYear() - 1, 0, 1, 0, 0, 0, 0);
+      const prevYearEnd = new Date(ytdStart); prevYearEnd.setMilliseconds(-1);
+
+      const sToday = sumRange(valid, todayStart, todayEnd);
+      const sYest = sumRange(valid, yestStart, yestEnd);
+      const sWeek = sumRange(valid, weekStart, todayEnd);
+      const sPrevWeek = sumRange(valid, prevWeekStart, prevWeekEnd);
+      const sMTD = sumRange(valid, mtdStart, todayEnd);
+      const sPrevMonth = sumRange(valid, prevMonthStart, prevMonthEnd);
+      const sYTD = sumRange(valid, ytdStart, todayEnd);
+      const sPrevYear = sumRange(valid, prevYearStart, prevYearEnd);
+
+      // Dates
+      const lblToday = dayKey(now);
+      const lblWeek = `${weekStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" })} - ${shortDate(now)}`;
+      const lblMTD = `${mtdStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" })} - ${shortDate(now)}`;
+      const lblYTD = `${ytdStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" })} - ${shortDate(now)}`;
+
+      ["dtToday", "dtToday2"].forEach(id => document.getElementById(id).textContent = lblToday);
+      ["dtWeek", "dtWeek2"].forEach(id => document.getElementById(id).textContent = lblWeek);
+      ["dtMTD", "dtMTD2"].forEach(id => document.getElementById(id).textContent = lblMTD);
+      ["dtYTD", "dtYTD2"].forEach(id => document.getElementById(id).textContent = lblYTD);
+
+      // Revenue
+      document.getElementById("revToday").textContent = rp(sToday.rev);
+      document.getElementById("revWeek").textContent = rp(sWeek.rev);
+      document.getElementById("revMTD").textContent = rp(sMTD.rev);
+      document.getElementById("revYTD").textContent = rp(sYTD.rev);
+
+      // Qty
+      document.getElementById("qtyToday").textContent = num(sToday.qty);
+      document.getElementById("qtyTodaySub").textContent = `NM: ${num(sToday.nm)} • Cov: ${num(sToday.cov)}`;
+      document.getElementById("qtyWeek").textContent = num(sWeek.qty);
+      document.getElementById("qtyWeekSub").textContent = `NM: ${num(sWeek.nm)} • Cov: ${num(sWeek.cov)}`;
+      document.getElementById("qtyMTD").textContent = num(sMTD.qty);
+      document.getElementById("qtyMTDSub").textContent = `NM: ${num(sMTD.nm)} • Cov: ${num(sMTD.cov)}`;
+      document.getElementById("qtyYTD").textContent = num(sYTD.qty);
+      document.getElementById("qtyYTDSub").textContent = `NM: ${num(sYTD.nm)} • Cov: ${num(sYTD.cov)}`;
+
+      // Growth Cards
+      renderGrowthBadge("gDayBadge", sToday.rev, sYest.rev);
+      document.getElementById("gDayRev").textContent = rp(sToday.rev);
+      document.getElementById("gDayQty").textContent = num(sToday.qty);
+      document.getElementById("gDayTrx").textContent = num(sToday.trx);
+
+      renderGrowthBadge("gWeekBadge", sWeek.rev, sPrevWeek.rev);
+      document.getElementById("gWeekRev").textContent = rp(sWeek.rev);
+      document.getElementById("gWeekQty").textContent = num(sWeek.qty);
+      document.getElementById("gWeekTrx").textContent = num(sWeek.trx);
+
+      renderGrowthBadge("gMonthBadge", sMTD.rev, sPrevMonth.rev);
+      document.getElementById("gMonthRev").textContent = rp(sMTD.rev);
+      document.getElementById("gMonthQty").textContent = num(sMTD.qty);
+      document.getElementById("gMonthTrx").textContent = num(sMTD.trx);
+
+      renderGrowthBadge("gYearBadge", sYTD.rev, sPrevYear.rev);
+      document.getElementById("gYearRev").textContent = rp(sYTD.rev);
+      document.getElementById("gYearQty").textContent = num(sYTD.qty);
+      document.getElementById("gYearTrx").textContent = num(sYTD.trx);
+    }
+
+    // =====================================================
+    // ====================== CHARTS =======================
+    // =====================================================
+    function getPalette() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      return {
+        text: dark ? "#94a3b8" : "#5b5486",
+        grid: dark ? "rgba(148,163,184,0.10)" : "rgba(109,40,217,0.09)",
+        tooltipBg: dark ? "#0f172a" : "#2e1065",
+        revBorder: dark ? "#38bdf8" : "#7c3aed",
+        revBg: dark ? "rgba(56,189,248,0.22)" : "rgba(124,58,237,0.20)",
+        qtyLine: dark ? "#34d399" : "#059669",
+        barColor: dark ? "rgba(167,139,250,0.45)" : "rgba(139,92,246,0.38)",
+        barBorder: dark ? "#a78bfa" : "#7c3aed",
+        growthLine: dark ? "#22d3ee" : "#6d28d9"
+      };
+    }
+
+    function buildSeries() {
+      const valid = parsedOrders.filter(o => (o.hasMember || o.hasArea) && o.date);
+      const uniqueDays = new Set(valid.map(o => o.day)).size;
+      document.getElementById("trxDaysLbl").textContent = `Data hari: ${uniqueDays}`;
+
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+
+      let labels = [], revs = [], qtys = [], trxs = [];
+
+      if (chartRange === "year") {
+        const y = now.getFullYear();
+        for (let m = 0; m < 12; m++) {
+          const d = new Date(y, m, 1);
+          labels.push(d.toLocaleDateString("id-ID", { month: "short" }));
+          let r = 0, q = 0, t = 0;
+          valid.forEach(o => {
+            if (o.date.getFullYear() === y && o.date.getMonth() === m) {
+              r += o.amount; q += o.totalQty; t++;
+            }
+          });
+          revs.push(r); qtys.push(q); trxs.push(t);
+        }
+      } else {
+        const days = chartRange === "month" ? 30 : 7;
+        const map = {};
+        for (let i = days - 1; i >= 0; i--) {
+          const d = new Date(now); d.setDate(now.getDate() - i);
+          const k = dayKey(d);
+          labels.push(days === 7 ? k : d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }));
+          map[k] = { r: 0, q: 0, t: 0 };
+        }
+        valid.forEach(o => {
+          if (map[o.day]) { map[o.day].r += o.amount; map[o.day].q += o.totalQty; map[o.day].t++; }
+        });
+        Object.values(map).forEach(v => { revs.push(v.r); qtys.push(v.q); trxs.push(v.t); });
+      }
+
+      const growthPct = revs.map((val, i) => {
+        if (i === 0) return 0;
+        const prev = revs[i - 1];
+        if (prev === 0) return val > 0 ? 100 : 0;
+        return Number((((val - prev) / prev) * 100).toFixed(1));
+      });
+
+      return { labels, revs, qtys, trxs, growthPct };
+    }
+
+    function renderCharts() {
+      if (typeof Chart === "undefined") return;
+      const p = getPalette();
+      const s = buildSeries();
+
+      // 1. Combo Chart (Revenue Bar + Qty Line)
+      const c1 = document.getElementById("comboChart");
+      if (comboChart) comboChart.destroy();
+      comboChart = new Chart(c1, {
+        data: {
+          labels: s.labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Revenue (Rp)",
+              data: s.revs,
+              backgroundColor: p.revBg,
+              borderColor: p.revBorder,
+              borderWidth: 1.5,
+              borderRadius: 7,
+              maxBarThickness: 32,
+              yAxisID: "y"
+            },
+            {
+              type: "line",
+              label: "Qty",
+              data: s.qtys,
+              borderColor: p.qtyLine,
+              backgroundColor: p.qtyLine,
+              borderWidth: 2.5,
+              tension: 0.38,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              yAxisID: "y1"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { labels: { color: p.text, boxWidth: 10, usePointStyle: true, font: { family: "Inter", size: 11.5, weight: "600" } } },
+            tooltip: {
+              backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => ctx.datasetIndex === 0 ? ` Revenue: ${rp(ctx.raw)}` : ` Qty: ${ctx.raw}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: p.text, font: { size: 10.5 } } },
+            y: {
+              beginAtZero: true, position: "left",
+              grid: { color: p.grid },
+              ticks: {
+                color: p.text, font: { size: 10.5 },
+                callback: (v) => v >= 1000 ? `${Math.round(v / 1000)}K` : v
+              }
+            },
+            y1: {
+              beginAtZero: true, position: "right",
+              grid: { drawOnChartArea: false },
+              ticks: { color: p.text, precision: 0, font: { size: 10.5 } }
+            }
+          }
+        }
+      });
+
+      // 2. Transaksi Bar Chart
+      const c2 = document.getElementById("trxBarChart");
+      if (trxBarChart) trxBarChart.destroy();
+      trxBarChart = new Chart(c2, {
+        type: "bar",
+        data: {
+          labels: s.labels,
+          datasets: [{
+            label: "Transaksi",
+            data: s.trxs,
+            backgroundColor: p.barColor,
+            borderColor: p.barBorder,
+            borderWidth: 1.5,
+            borderRadius: 6,
+            maxBarThickness: 18
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10 } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: p.text, font: { size: 10 }, maxRotation: 0 } },
+            y: { beginAtZero: true, ticks: { color: p.text, precision: 0, font: { size: 10.5 } }, grid: { color: p.grid } }
+          }
+        }
+      });
+
+      // 3. Growth Trend Line Chart
+      const c3 = document.getElementById("growthLineChart");
+      if (growthLineChart) growthLineChart.destroy();
+      growthLineChart = new Chart(c3, {
+        type: "line",
+        data: {
+          labels: s.labels,
+          datasets: [{
+            label: "Perubahan (%)",
+            data: s.growthPct,
+            borderColor: p.growthLine,
+            backgroundColor: p.growthLine,
+            borderWidth: 2.5,
+            tension: 0.35,
+            pointRadius: 3.5,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10,
+              callbacks: { label: (ctx) => ` Growth: ${ctx.raw >= 0 ? "+" : ""}${ctx.raw}%` }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: p.text, font: { size: 10.5 } } },
+            y: {
+              grid: { color: p.grid },
+              ticks: { color: p.text, font: { size: 10.5 }, callback: (v) => `${v}%` }
+            }
+          }
+        }
+      });
+    }
+
+    // =====================================================
+    // =============== KLIK KONSULTASI =====================
+    // =====================================================
+    function renderClicks() {
+      const colors = ["#22d3ee", "#a78bfa", "#34d399", "#fbbf24"];
+      const merged = {};
+      DEFAULT_CLICKS.forEach(k => merged[k] = Number(rawClicks[k] || 0));
+      Object.entries(rawClicks || {}).forEach(([k, v]) => {
+        if (!(k in merged)) merged[k] = Number(v || 0);
+      });
+
+      const entries = Object.entries(merged);
+      const total = entries.reduce((sum, [, v]) => sum + v, 0);
+      document.getElementById("totalClicksChip").textContent = `Total klik: ${num(total)}`;
+
+      document.getElementById("clickGrid").innerHTML = entries.map(([name, cnt], i) => {
+        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        const col = colors[i % colors.length];
+        return `
+          <div class="click-card">
+            <div class="click-top">
+              <span class="click-name">${esc(name)}</span>
+              <span class="click-pct mono">${pct}%</span>
+            </div>
+            <div class="click-num mono" style="color:${col}">${num(cnt)}</div>
+            <div class="click-bar"><span style="width:${pct}%;background:${col}"></span></div>
+          </div>`;
+      }).join("");
+    }
+
+    // =====================================================
+    // ===================== TABLE =========================
+    // =====================================================
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+      filteredOrders = parsedOrders.filter(o => {
+        if (!o.hasMember && !o.hasArea) return false;
+        const matchCat = currentFilter === "ALL" ||
+          (currentFilter === "MEMBER" && o.hasMember) ||
+          (currentFilter === "AREA" && o.hasArea);
+        const matchQ = !q ||
+          o.nama.toLowerCase().includes(q) ||
+          o.order.toLowerCase().includes(q) ||
+          o.metode.toLowerCase().includes(q) ||
+          o.ringkasan.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const body = document.getElementById("orderBody");
+      if (!filteredOrders.length) {
+        body.innerHTML = `<tr><td colspan="9" class="empty">Belum ada transaksi yang sesuai.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filteredOrders.map((o, idx) => `
+        <tr data-idx="${idx}">
+          <td class="mono" style="white-space:pre-line;font-size:11.5px;color:var(--ink-2)">${esc(fmtWaktuWIB(o.date))}</td>
+          <td class="mono" style="font-weight:700;font-size:11.5px;white-space:nowrap">${esc(o.order)}</td>
+          <td style="font-weight:700">${esc(o.nama)}</td>
+          <td><b>${esc(o.metode)}</b></td>
+          <td class="mono" style="font-weight:700">${num(o.nmQty)}</td>
+          <td class="mono" style="font-weight:700;white-space:nowrap">${rp(o.amount)}</td>
+          <td><span class="cov-pill ${o.covQty > 0 ? "has" : ""}">${num(o.covQty)}</span></td>
+          <td>${o.buktiUrl
+            ? `<a class="view-btn" href="${esc(o.buktiUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View Bukti ↗</a>`
+            : `<span style="color:var(--ink-3)">-</span>`
+          }</td>
+          <td><div class="ringkasan-cell">${esc(o.ringkasan)}</div></td>
+        </tr>`).join("");
+    }
+
+    // =====================================================
+    // =================== FETCH DATA ======================
+    // =====================================================
+    async function loadData() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.textContent = "Loading...";
+      setSyncState("loading", "Syncing...");
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const raw = Array.isArray(json.orders) ? json.orders : [];
+        parsedOrders = raw.map(parseOrder);
+        rawClicks = json.clicks || {};
+
+        renderKPIs();
+        renderCharts();
+        renderClicks();
+        renderTable();
+
+        const now = new Date();
+        document.getElementById("lastSync").textContent =
+          `${now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" })} ${now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} WIB`;
+        setSyncState("ok", "Connected");
+      } catch (err) {
+        setSyncState("error", "Offline");
+        document.getElementById("orderBody").innerHTML =
+          `<tr><td colspan="9" class="empty">Gagal memuat data. Pastikan URL Google Apps Script aktif & di-deploy sebagai Web App (Anyone).</td></tr>`;
+        renderKPIs();
+        renderCharts();
+        renderClicks();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      }
+    }
+
+    // =====================================================
+    // ===================== EVENTS ========================
+    // =====================================================
+    function syncRangeSegs(range) {
+      chartRange = range;
+      document.querySelectorAll("#trendSeg button, #growthSeg button").forEach(b => {
+        b.classList.toggle("active", b.dataset.range === range);
+      });
+      renderCharts();
+    }
+
+    document.getElementById("trendSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-range]");
+      if (b) syncRangeSegs(b.dataset.range);
+    });
+    document.getElementById("growthSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-range]");
+      if (b) syncRangeSegs(b.dataset.range);
+    });
+
+    document.getElementById("filterSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-filter]");
+      if (!b) return;
+      document.querySelectorAll("#filterSeg button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      currentFilter = b.dataset.filter;
+      renderTable();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    // Modal detail
+    const detailOverlay = document.getElementById("detailOverlay");
+    document.getElementById("orderBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-idx]");
+      if (!tr) return;
+      const o = filteredOrders[Number(tr.dataset.idx)];
+      if (!o) return;
+      activeOrder = o;
+
+      document.getElementById("mOrder").textContent = o.order || "-";
+      document.getElementById("mWaktu").textContent = fmtWaktuWIB(o.date).replace("\n", " ");
+      document.getElementById("mNama").textContent = o.nama || "-";
+      document.getElementById("mNominal").textContent = rp(o.amount);
+      document.getElementById("mRingkasan").textContent = o.ringkasan || "-";
+
+      const link = document.getElementById("mBuktiLink");
+      if (o.buktiUrl) {
+        link.href = o.buktiUrl;
+        link.style.display = "inline-flex";
+      } else {
+        link.style.display = "none";
+      }
+      detailOverlay.classList.add("open");
+    });
+
+    const closeModal = () => detailOverlay.classList.remove("open");
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    detailOverlay.addEventListener("click", (e) => { if (e.target === detailOverlay) closeModal(); });
+
+    document.getElementById("mCopyBtn").addEventListener("click", async () => {
+      if (!activeOrder) return;
+      const txt = `NO ORDER: ${activeOrder.order}\nNAMA: ${activeOrder.nama}\nNOMINAL: ${rp(activeOrder.amount)}\n\n${activeOrder.ringkasan}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("mCopyBtn");
+        btn.textContent = "Tersalin ✓";
+        setTimeout(() => btn.textContent = "Salin Detail", 1400);
+      } catch {
+        alert("Gagal menyalin otomatis.");
+      }
+    });
+
+    // Export CSV
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!filteredOrders.length) return alert("Tidak ada data untuk diexport.");
+      const headers = ["Waktu", "No Order", "Nama", "Metode", "Qty NM", "Coverage", "Rp", "Bukti URL", "Ringkasan"];
+      const rows = [
+        headers.join(","),
+        ...filteredOrders.map(o => [
+          fmtWaktuWIB(o.date).replace("\n", " "),
+          o.order, o.nama, o.metode, o.nmQty, o.covQty, o.amount, o.buktiUrl,
+          o.ringkasan.replace(/\r?\n/g, " | ")
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `krc-owner-orders-${dayKey(new Date())}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+
+    // Initial render
+    renderKPIs();
+    renderClicks();
+    renderCharts();
+    loadData();
+  </script>
 </body>
 </html>

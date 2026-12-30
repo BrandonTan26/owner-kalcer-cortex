@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Owner Dashboard — Kalcer Retail Cortex</title>
+  <link rel="icon" type="image/png" href="./retail-cortex-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -100,8 +101,11 @@
       width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto;
       background: linear-gradient(135deg, #0ea5e9, #7c3aed);
       color: #fff; font-weight: 800; font-size: 13px;
-      display: grid; place-items: center;
+      display: grid; place-items: center; overflow: hidden; padding: 0;
       box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
+    }
+    .logo img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;
     }
     .brand-eyebrow {
       font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
@@ -343,7 +347,10 @@
     <div class="container">
       <div class="nav">
         <div class="brand">
-          <div class="logo">KRC</div>
+          <div class="logo">
+            <img src="./retail-cortex-logo.png" alt="Kalcer Retail Cortex"
+                 onerror="this.parentElement.textContent='KRC';">
+          </div>
           <div>
             <div class="brand-eyebrow">Owner Dashboard</div>
             <div class="brand-title">Retail Cortex • Income Monitor</div>
@@ -599,8 +606,7 @@
 
   <!-- SCRIPT UTAMA DASHBOARD -->
   <script>
-    // Ganti dengan URL Web App Apps Script kamu setelah deploy (sama persis dengan index.html)
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVYtlHNmyZzQk4NZRT1onJPEFD1eNmt37fjffka0BJ0UNob03bFcyGovzQ4wKkVhgnKQ/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxItkIiKwZx1XK5ISfovUvOmGP53cNuw52C7t-2fVSlYzzdHI5f3QTfMtFfYn0514k/exec";
 
     const DEFAULT_CLICKS = [
       "Jasa Pengerjaan FT",

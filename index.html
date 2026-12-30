@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Owner Dashboard — Kalcer Retail Cortex</title>
-  <link rel="icon" type="image/png" href="./retail-cortex-logo.png">
+  <title>Owner Dashboard - Kalcer Retail Cortex</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-
   <style>
-    :root,
-    html[data-theme="dark"] {
+    :root, html[data-theme="dark"] {
       --bg-gradient:
         radial-gradient(900px 480px at 8% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
         radial-gradient(760px 420px at 92% 0%, rgba(124, 58, 237, 0.22), transparent 58%),
@@ -101,17 +98,10 @@
       display: grid; place-items: center; overflow: hidden; padding: 0;
       box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
     }
-    .logo img {
-      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;
-    }
-    .brand-eyebrow {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--ink-2);
-    }
+    .brand-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
 
-    .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 45; }
-
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .theme-switch {
       display: inline-flex; align-items: center; gap: 2px;
       padding: 4px; border-radius: 999px;
@@ -122,18 +112,15 @@
       height: 30px; padding: 0 13px; border-radius: 999px;
       font-family: inherit; font-size: 12px; font-weight: 700;
       display: inline-flex; align-items: center; gap: 6px;
-      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
-      pointer-events: auto;
+      cursor: pointer; white-space: nowrap;
     }
     html[data-theme="dark"] .theme-opt.active[data-set-theme="dark"] {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(124, 58, 237, 0.34));
       color: #67e8f9;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
     }
     html[data-theme="light"] .theme-opt.active[data-set-theme="light"] {
       background: linear-gradient(135deg, #7c3aed, #a855f7);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.30);
     }
 
     .pill {
@@ -142,10 +129,7 @@
       background: var(--pill-bg); border: 1px solid var(--line);
       font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
     }
-    .dot {
-      width: 7px; height: 7px; border-radius: 99px; background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
     .dot.loading { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
     .dot.error { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
 
@@ -156,18 +140,13 @@
       font-size: 12.5px; font-weight: 700;
       background: var(--pill-bg); color: var(--ink);
       border: 1px solid var(--line);
-      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
-      pointer-events: auto;
     }
     .btn:hover { border-color: var(--line-strong); background: var(--surface-hover); }
-    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-accent {
       background: linear-gradient(135deg, #0ea5e9, #7c3aed);
       color: #fff; border-color: transparent;
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
     }
-    .btn-accent:hover { filter: brightness(1.08); border-color: transparent; }
 
     main { padding: 22px 0 64px; display: grid; gap: 16px; }
     .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -180,14 +159,10 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.2s ease;
     }
-    .card:hover { border-color: var(--line-strong); }
-
     .kpi { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
     .kpi-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-    .kpi-val { font-size: clamp(22px, 2.3vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); font-feature-settings: "tnum"; }
+    .kpi-val { font-size: clamp(22px, 2.3vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
     .kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .kpi-sub { font-size: 11.5px; color: var(--ink-2); font-weight: 500; }
     .date-chip {
@@ -270,10 +245,6 @@
       background: var(--surface-2); color: var(--ink);
       font-family: inherit; font-size: 12.5px; font-weight: 500; outline: none;
     }
-    .search-input::placeholder { color: var(--ink-3); }
-    .search-input:focus { border-color: var(--line-strong); }
-    @media (max-width: 640px) { .search-input { width: 100%; flex: 1; min-width: 170px; } }
-
     .table-wrap { overflow-x: auto; max-height: 540px; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 12.5px; }
     th {
@@ -282,25 +253,20 @@
       background: var(--card-bg-solid); border-bottom: 1px solid var(--line); white-space: nowrap;
     }
     td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink); }
-    tbody tr { cursor: pointer; transition: background 0.14s ease; }
+    tbody tr { cursor: pointer; }
     tbody tr:hover { background: var(--surface-hover); }
-    tbody tr:last-child td { border-bottom: none; }
-
     .cov-pill {
       display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px;
       border-radius: 999px; font-size: 11px; font-weight: 700;
       background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
     }
     .cov-pill.has { background: var(--cyan-soft); border-color: rgba(34, 211, 238, 0.35); color: var(--accent); }
-
     .view-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       padding: 6px 12px; border-radius: 999px;
       background: var(--surface-2); border: 1px solid var(--line);
       color: var(--ink); font-size: 11.5px; font-weight: 700; text-decoration: none; white-space: nowrap;
     }
-    .view-btn:hover { border-color: var(--line-strong); background: var(--cyan-soft); color: var(--accent); }
-
     .ringkasan-cell { white-space: pre-line; line-height: 1.45; color: var(--ink-2); max-width: 300px; font-size: 12px; }
     .empty { padding: 40px 20px; text-align: center; color: var(--ink-3); font-size: 13px; }
 
@@ -313,14 +279,13 @@
     .modal {
       width: 100%; max-width: 540px; max-height: 90vh;
       background: var(--card-bg-solid); border: 1px solid var(--line-strong);
-      border-radius: 18px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
     }
     .modal-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
     .modal-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
     .modal-body { padding: 20px; overflow: auto; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .meta-item label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+    .meta-item label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; margin-bottom: 3px; }
     .meta-item div { font-size: 13px; font-weight: 700; color: var(--ink); }
     .pre-box {
       background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
@@ -328,7 +293,6 @@
       white-space: pre-wrap; word-break: break-word; color: var(--ink-2); line-height: 1.55;
     }
     .modal-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
-
     footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 2px 0; font-size: 11.5px; color: var(--ink-3); }
   </style>
 </head>
@@ -338,32 +302,25 @@
     <div class="container">
       <div class="nav">
         <div class="brand">
-          <div class="logo">
-            <img src="./retail-cortex-logo.png" alt="Kalcer Retail Cortex"
-                 onerror="this.parentElement.textContent='KRC';">
-          </div>
+          <div class="logo">KRC</div>
           <div>
             <div class="brand-eyebrow">Owner Dashboard</div>
-            <div class="brand-title">Retail Cortex • Income Monitor</div>
+            <div class="brand-title">Retail Cortex - Income Monitor</div>
           </div>
         </div>
-
         <div class="nav-controls">
           <div class="theme-switch" role="group" aria-label="Pilih tema">
-            <button type="button" class="theme-opt" id="btnLight" data-set-theme="light" onclick="window.setKrcTheme('light')">☀ Light</button>
-            <button type="button" class="theme-opt active" id="btnDark" data-set-theme="dark" onclick="window.setKrcTheme('dark')">⚡ Night Neon</button>
+            <button type="button" class="theme-opt" id="btnLight" data-set-theme="light" onclick="window.setKrcTheme('light')">Light</button>
+            <button type="button" class="theme-opt active" id="btnDark" data-set-theme="dark" onclick="window.setKrcTheme('dark')">Night Neon</button>
           </div>
-
           <div class="pill">
             <span class="dot" id="syncDot"></span>
             <span id="syncTxt">Connected</span>
           </div>
-
           <div class="pill mono">
             <span style="color:var(--ink-3);font-family:Inter,sans-serif;font-weight:600">Last sync</span>
             <span id="lastSync">-</span>
           </div>
-
           <button type="button" class="btn btn-accent" id="refreshBtn">Refresh</button>
         </div>
       </div>
@@ -398,22 +355,22 @@
       <div class="card kpi">
         <div class="kpi-label">Qty Total Today</div>
         <div class="kpi-val" id="qtyToday">0</div>
-        <div class="kpi-foot"><span class="kpi-sub" id="qtyTodaySub">NM: 0 • Cov: 0</span><span class="date-chip mono" id="dtToday2">-</span></div>
+        <div class="kpi-foot"><span class="kpi-sub" id="qtyTodaySub">NM: 0 | Cov: 0</span><span class="date-chip mono" id="dtToday2">-</span></div>
       </div>
       <div class="card kpi">
         <div class="kpi-label">Qty Total Week</div>
         <div class="kpi-val" id="qtyWeek">0</div>
-        <div class="kpi-foot"><span class="kpi-sub" id="qtyWeekSub">NM: 0 • Cov: 0</span><span class="date-chip mono" id="dtWeek2">-</span></div>
+        <div class="kpi-foot"><span class="kpi-sub" id="qtyWeekSub">NM: 0 | Cov: 0</span><span class="date-chip mono" id="dtWeek2">-</span></div>
       </div>
       <div class="card kpi">
         <div class="kpi-label">Qty Total MTD</div>
         <div class="kpi-val" id="qtyMTD">0</div>
-        <div class="kpi-foot"><span class="kpi-sub" id="qtyMTDSub">NM: 0 • Cov: 0</span><span class="date-chip mono" id="dtMTD2">-</span></div>
+        <div class="kpi-foot"><span class="kpi-sub" id="qtyMTDSub">NM: 0 | Cov: 0</span><span class="date-chip mono" id="dtMTD2">-</span></div>
       </div>
       <div class="card kpi">
         <div class="kpi-label">Qty Total YTD</div>
         <div class="kpi-val" id="qtyYTD">0</div>
-        <div class="kpi-foot"><span class="kpi-sub" id="qtyYTDSub">NM: 0 • Cov: 0</span><span class="date-chip mono" id="dtYTD2">-</span></div>
+        <div class="kpi-foot"><span class="kpi-sub" id="qtyYTDSub">NM: 0 | Cov: 0</span><span class="date-chip mono" id="dtYTD2">-</span></div>
       </div>
     </section>
 
@@ -443,7 +400,7 @@
       <div class="card g-card">
         <div class="g-top">
           <div><div class="g-title">Growth Harian</div><div class="g-desc">Hari ini vs kemarin</div></div>
-          <span class="g-badge mono" id="gDayBadge">—</span>
+          <span class="g-badge mono" id="gDayBadge">-</span>
         </div>
         <div class="g-stats">
           <div class="g-line"><span>Revenue</span><b class="mono" id="gDayRev">Rp 0</b></div>
@@ -454,7 +411,7 @@
       <div class="card g-card">
         <div class="g-top">
           <div><div class="g-title">Growth Mingguan</div><div class="g-desc">7 hari ini vs 7 hari lalu</div></div>
-          <span class="g-badge mono" id="gWeekBadge">—</span>
+          <span class="g-badge mono" id="gWeekBadge">-</span>
         </div>
         <div class="g-stats">
           <div class="g-line"><span>Revenue</span><b class="mono" id="gWeekRev">Rp 0</b></div>
@@ -465,7 +422,7 @@
       <div class="card g-card">
         <div class="g-top">
           <div><div class="g-title">Growth Bulanan</div><div class="g-desc">Bulan ini vs bulan lalu</div></div>
-          <span class="g-badge mono" id="gMonthBadge">—</span>
+          <span class="g-badge mono" id="gMonthBadge">-</span>
         </div>
         <div class="g-stats">
           <div class="g-line"><span>Revenue</span><b class="mono" id="gMonthRev">Rp 0</b></div>
@@ -476,7 +433,7 @@
       <div class="card g-card">
         <div class="g-top">
           <div><div class="g-title">Growth Tahunan</div><div class="g-desc">Tahun ini vs tahun lalu</div></div>
-          <span class="g-badge mono" id="gYearBadge">—</span>
+          <span class="g-badge mono" id="gYearBadge">-</span>
         </div>
         <div class="g-stats">
           <div class="g-line"><span>Revenue</span><b class="mono" id="gYearRev">Rp 0</b></div>
@@ -548,8 +505,8 @@
     </section>
 
     <footer>
-      <span>© 2026 Kalcer Retail Cortex • Owner Income Monitor</span>
-      <span class="mono">ALL QRIS • GOOGLE SHEETS SYNC</span>
+      <span>2026 Kalcer Retail Cortex - Owner Income Monitor</span>
+      <span class="mono">ALL QRIS - GOOGLE SHEETS SYNC</span>
     </footer>
   </main>
 
@@ -557,7 +514,7 @@
     <div class="modal">
       <div class="modal-head">
         <h3>Detail Transaksi</h3>
-        <button type="button" class="btn" id="modalCloseBtn" style="height:32px;padding:0 11px">✕</button>
+        <button type="button" class="btn" id="modalCloseBtn" style="height:32px;padding:0 11px">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="meta-grid">
@@ -566,12 +523,12 @@
           <div class="meta-item"><label>Nama Pemesan</label><div id="mNama">-</div></div>
           <div class="meta-item"><label>Nominal</label><div class="mono" id="mNominal">Rp 0</div></div>
         </div>
-        <label style="display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Ringkasan Order</label>
+        <label style="display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;margin-bottom:6px">Ringkasan Order</label>
         <div class="pre-box" id="mRingkasan">-</div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" id="mCopyBtn">Salin Detail</button>
-        <a class="btn btn-accent" id="mBuktiLink" href="#" target="_blank" rel="noopener">View Bukti ↗</a>
+        <a class="btn btn-accent" id="mBuktiLink" href="#" target="_blank" rel="noopener">View Bukti</a>
       </div>
     </div>
   </div>
@@ -595,116 +552,112 @@
   </script>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxItkIiKwZx1XK5ISfovUvOmGP53cNuw52C7t-2fVSlYzzdHI5f3QTfMtFfYn0514k/exec";
-
-    const DEFAULT_CLICKS = [
+    var NL = String.fromCharCode(10);
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAlzCkyebqtymjUKZ-86OKDAo0wvf6xRPneQIPVo8OJVsaeCqWiDgJWs2Ri9MIXXOYKg/exec";
+    var DEFAULT_CLICKS = [
       "Jasa Pengerjaan FT",
       "Buat PPT",
       "Modul Anti Flop PPS",
       "Modul Anti Flop Suegeerrr"
     ];
 
-    let parsedOrders = [];
-    let filteredOrders = [];
-    let rawClicks = {};
-    let currentFilter = "ALL";
-    let searchQuery = "";
-    let chartRange = "week";
-    let activeOrder = null;
+    var parsedOrders = [];
+    var filteredOrders = [];
+    var rawClicks = {};
+    var currentFilter = "ALL";
+    var searchQuery = "";
+    var chartRange = "week";
+    var activeOrder = null;
 
-    let comboChart = null;
-    let trxBarChart = null;
-    let growthLineChart = null;
+    var comboChart = null;
+    var trxBarChart = null;
+    var growthLineChart = null;
 
-    const rp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
-    const num = (n) => Math.round(Number(n || 0)).toLocaleString("id-ID");
-    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (m) => ({
-      "&": "&",
-      "<": "<",
-      ">": ">",
-      '"': """,
-      "'": "'"
-    })[m]);
+    function rp(n) {
+      return "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
+    }
+    function num(n) {
+      return Math.round(Number(n || 0)).toLocaleString("id-ID");
+    }
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
 
     function dayKey(d) {
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-
     function shortDate(d) {
       return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
     }
-
     function fmtWaktuWIB(d) {
       if (!d || isNaN(d.getTime())) return "-";
-      const tgl = d.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
-      const jam = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      return tgl + "\n" + jam + " (WIB)";
+      var tgl = d.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      var jam = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return tgl + NL + jam + " (WIB)";
     }
 
     function setSyncState(state, text) {
-      const dot = document.getElementById("syncDot");
-      const txt = document.getElementById("syncTxt");
+      var dot = document.getElementById("syncDot");
+      var txt = document.getElementById("syncTxt");
       if (dot) dot.className = "dot" + (state === "ok" ? "" : " " + state);
       if (txt) txt.textContent = text;
     }
 
     function parseIndoDate(raw) {
       if (!raw) return null;
-      const s = String(raw).trim();
-      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      var s = String(raw).trim();
+      var m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
       if (m) {
-        const dd = parseInt(m[1], 10);
-        const mm = parseInt(m[2], 10) - 1;
-        const yyyy = parseInt(m[3], 10);
-        const hh = parseInt(m[4] || "0", 10);
-        const min = parseInt(m[5] || "0", 10);
-        const sec = parseInt(m[6] || "0", 10);
-        return new Date(yyyy, mm, dd, hh, min, sec);
+        return new Date(
+          parseInt(m[3], 10),
+          parseInt(m[2], 10) - 1,
+          parseInt(m[1], 10),
+          parseInt(m[4] || "0", 10),
+          parseInt(m[5] || "0", 10),
+          parseInt(m[6] || "0", 10)
+        );
       }
-      const d = new Date(s);
+      var d = new Date(s);
       return isNaN(d.getTime()) ? null : d;
     }
 
     function parseOrder(o) {
-      const text = String((o && o.ringkasan) || "");
-      const lower = text.toLowerCase();
+      var text = String((o && o.ringkasan) || "");
+      var lower = text.toLowerCase();
 
-      let amount = Number((o && (o.total || o.rp)) || 0);
+      var amount = Number((o && (o.total || o.rp)) || 0);
       if (!amount) {
-        const mTotal = text.match(/TOTAL\s*:?\s*(?:RP\.?\s*)?([\d.,]+)/i);
+        var mTotal = text.match(/TOTAL\s*:?\s*(?:RP\.?\s*)?([\d.,]+)/i);
         if (mTotal) amount = parseInt(mTotal[1].replace(/[^\d]/g, ""), 10) || 0;
       }
 
-      const isMember = lower.includes("new member fresh");
-      const isArea = lower.includes("design area coverage") || lower.includes("area coverage");
+      var isMember = lower.indexOf("new member fresh") !== -1;
+      var isArea = lower.indexOf("design area coverage") !== -1 || lower.indexOf("area coverage") !== -1;
 
-      let nmQty = 0;
-      if (isMember) {
-        const mQty = text.match(/(?:jumlah\s*qty\s*member|qty)\s*[:=]\s*(\d+)/gi);
+      var nmQty = Number((o && o.nmQty) || 0);
+      if (!nmQty && isMember) {
+        var mQty = text.match(/(?:jumlah\s*qty\s*member|qty)\s*[:=]\s*(\d+)/gi);
         if (mQty && mQty.length) {
-          nmQty = mQty.reduce((s, str) => {
-            const d = str.match(/(\d+)/);
+          nmQty = mQty.reduce(function(s, str) {
+            var d = str.match(/(\d+)/);
             return s + (d ? parseInt(d[1], 10) : 0);
           }, 0);
         } else {
-          const mX = text.match(/new member fresh\s*x\s*(\d+)/gi);
-          if (mX && mX.length) {
-            nmQty = mX.reduce((s, str) => {
-              const d = str.match(/(\d+)$/);
-              return s + (d ? parseInt(d[1], 10) : 0);
-            }, 0);
-          } else {
-            nmQty = 1;
-          }
+          nmQty = 1;
         }
       }
 
-      let covQty = 0;
-      if (isArea) {
-        const mCov = text.match(/design area coverage\s*x\s*(\d+)/gi);
+      var covQty = Number((o && o.covQty) || 0);
+      if (!covQty && isArea) {
+        var mCov = text.match(/design area coverage\s*x\s*(\d+)/gi);
         if (mCov && mCov.length) {
-          covQty = mCov.reduce((s, str) => {
-            const d = str.match(/(\d+)$/);
+          covQty = mCov.reduce(function(s, str) {
+            var d = str.match(/(\d+)$/);
             return s + (d ? parseInt(d[1], 10) : 0);
           }, 0);
         } else {
@@ -712,7 +665,7 @@
         }
       }
 
-      const d = parseIndoDate(o && o.waktu);
+      var d = parseIndoDate(o && o.waktu);
       return {
         date: d,
         day: d ? dayKey(d) : null,
@@ -731,9 +684,9 @@
     }
 
     function sumRange(list, start, end) {
-      let rev = 0, nm = 0, cov = 0, trx = 0;
-      for (let i = 0; i < list.length; i++) {
-        const o = list[i];
+      var rev = 0, nm = 0, cov = 0, trx = 0;
+      for (var i = 0; i < list.length; i++) {
+        var o = list[i];
         if (!o.date) continue;
         if (o.date >= start && o.date <= end) {
           rev += o.amount;
@@ -742,55 +695,59 @@
           trx++;
         }
       }
-      return { rev, nm, cov, qty: nm + cov, trx };
+      return { rev: rev, nm: nm, cov: cov, qty: nm + cov, trx: trx };
     }
 
     function renderGrowthBadge(id, cur, prev) {
-      const el = document.getElementById(id);
+      var el = document.getElementById(id);
       if (!el) return;
-      if (prev <= 0 && cur <= 0) { el.className = "g-badge mono"; el.textContent = "—"; return; }
+      if (prev <= 0 && cur <= 0) { el.className = "g-badge mono"; el.textContent = "-"; return; }
       if (prev <= 0 && cur > 0) { el.className = "g-badge up mono"; el.textContent = "+100%"; return; }
-      const pct = ((cur - prev) / prev) * 100;
-      const diff = cur - prev;
+      var pct = ((cur - prev) / prev) * 100;
+      var diff = cur - prev;
       el.className = "g-badge mono " + (pct >= 0 ? "up" : "down");
       el.textContent = (pct >= 0 ? "+" : "") + pct.toFixed(1) + "% (" + (diff >= 0 ? "+" : "-") + rp(Math.abs(diff)) + ")";
     }
 
     function renderKPIs() {
-      const valid = parsedOrders.filter((o) => o.hasMember || o.hasArea);
-      const now = new Date();
-      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
-      const yestStart = new Date(todayStart); yestStart.setDate(yestStart.getDate() - 1);
-      const yestEnd = new Date(todayEnd); yestEnd.setDate(yestEnd.getDate() - 1);
-      const weekStart = new Date(todayStart); weekStart.setDate(weekStart.getDate() - 6);
-      const prevWeekStart = new Date(weekStart); prevWeekStart.setDate(prevWeekStart.getDate() - 7);
-      const prevWeekEnd = new Date(weekStart); prevWeekEnd.setMilliseconds(-1);
-      const mtdStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
-      const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1, 0, 0, 0, 0);
-      const prevMonthEnd = new Date(mtdStart); prevMonthEnd.setMilliseconds(-1);
-      const ytdStart = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
-      const prevYearStart = new Date(now.getFullYear() - 1, 0, 1, 0, 0, 0, 0);
-      const prevYearEnd = new Date(ytdStart); prevYearEnd.setMilliseconds(-1);
+      var valid = parsedOrders.filter(function(o) { return o.hasMember || o.hasArea || o.amount > 0; });
+      var now = new Date();
+      var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      var todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      var yestStart = new Date(todayStart); yestStart.setDate(yestStart.getDate() - 1);
+      var yestEnd = new Date(todayEnd); yestEnd.setDate(yestEnd.getDate() - 1);
+      var weekStart = new Date(todayStart); weekStart.setDate(weekStart.getDate() - 6);
+      var prevWeekStart = new Date(weekStart); prevWeekStart.setDate(prevWeekStart.getDate() - 7);
+      var prevWeekEnd = new Date(weekStart); prevWeekEnd.setMilliseconds(-1);
+      var mtdStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+      var prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1, 0, 0, 0, 0);
+      var prevMonthEnd = new Date(mtdStart); prevMonthEnd.setMilliseconds(-1);
+      var ytdStart = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
+      var prevYearStart = new Date(now.getFullYear() - 1, 0, 1, 0, 0, 0, 0);
+      var prevYearEnd = new Date(ytdStart); prevYearEnd.setMilliseconds(-1);
 
-      const sToday = sumRange(valid, todayStart, todayEnd);
-      const sYest = sumRange(valid, yestStart, yestEnd);
-      const sWeek = sumRange(valid, weekStart, todayEnd);
-      const sPrevWeek = sumRange(valid, prevWeekStart, prevWeekEnd);
-      const sMTD = sumRange(valid, mtdStart, todayEnd);
-      const sPrevMonth = sumRange(valid, prevMonthStart, prevMonthEnd);
-      const sYTD = sumRange(valid, ytdStart, todayEnd);
-      const sPrevYear = sumRange(valid, prevYearStart, prevYearEnd);
+      var sToday = sumRange(valid, todayStart, todayEnd);
+      var sYest = sumRange(valid, yestStart, yestEnd);
+      var sWeek = sumRange(valid, weekStart, todayEnd);
+      var sPrevWeek = sumRange(valid, prevWeekStart, prevWeekEnd);
+      var sMTD = sumRange(valid, mtdStart, todayEnd);
+      var sPrevMonth = sumRange(valid, prevMonthStart, prevMonthEnd);
+      var sYTD = sumRange(valid, ytdStart, todayEnd);
+      var sPrevYear = sumRange(valid, prevYearStart, prevYearEnd);
 
-      const lblToday = dayKey(now);
-      const lblWeek = weekStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) + " - " + shortDate(now);
-      const lblMTD = mtdStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) + " - " + shortDate(now);
-      const lblYTD = ytdStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) + " - " + shortDate(now);
+      var lblToday = dayKey(now);
+      var lblWeek = weekStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) + " - " + shortDate(now);
+      var lblMTD = mtdStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) + " - " + shortDate(now);
+      var lblYTD = ytdStart.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }) + " - " + shortDate(now);
 
-      ["dtToday", "dtToday2"].forEach((id) => document.getElementById(id).textContent = lblToday);
-      ["dtWeek", "dtWeek2"].forEach((id) => document.getElementById(id).textContent = lblWeek);
-      ["dtMTD", "dtMTD2"].forEach((id) => document.getElementById(id).textContent = lblMTD);
-      ["dtYTD", "dtYTD2"].forEach((id) => document.getElementById(id).textContent = lblYTD);
+      document.getElementById("dtToday").textContent = lblToday;
+      document.getElementById("dtToday2").textContent = lblToday;
+      document.getElementById("dtWeek").textContent = lblWeek;
+      document.getElementById("dtWeek2").textContent = lblWeek;
+      document.getElementById("dtMTD").textContent = lblMTD;
+      document.getElementById("dtMTD2").textContent = lblMTD;
+      document.getElementById("dtYTD").textContent = lblYTD;
+      document.getElementById("dtYTD2").textContent = lblYTD;
 
       document.getElementById("revToday").textContent = rp(sToday.rev);
       document.getElementById("revWeek").textContent = rp(sWeek.rev);
@@ -798,13 +755,13 @@
       document.getElementById("revYTD").textContent = rp(sYTD.rev);
 
       document.getElementById("qtyToday").textContent = num(sToday.qty);
-      document.getElementById("qtyTodaySub").textContent = "NM: " + num(sToday.nm) + " • Cov: " + num(sToday.cov);
+      document.getElementById("qtyTodaySub").textContent = "NM: " + num(sToday.nm) + " | Cov: " + num(sToday.cov);
       document.getElementById("qtyWeek").textContent = num(sWeek.qty);
-      document.getElementById("qtyWeekSub").textContent = "NM: " + num(sWeek.nm) + " • Cov: " + num(sWeek.cov);
+      document.getElementById("qtyWeekSub").textContent = "NM: " + num(sWeek.nm) + " | Cov: " + num(sWeek.cov);
       document.getElementById("qtyMTD").textContent = num(sMTD.qty);
-      document.getElementById("qtyMTDSub").textContent = "NM: " + num(sMTD.nm) + " • Cov: " + num(sMTD.cov);
+      document.getElementById("qtyMTDSub").textContent = "NM: " + num(sMTD.nm) + " | Cov: " + num(sMTD.cov);
       document.getElementById("qtyYTD").textContent = num(sYTD.qty);
-      document.getElementById("qtyYTDSub").textContent = "NM: " + num(sYTD.nm) + " • Cov: " + num(sYTD.cov);
+      document.getElementById("qtyYTDSub").textContent = "NM: " + num(sYTD.nm) + " | Cov: " + num(sYTD.cov);
 
       renderGrowthBadge("gDayBadge", sToday.rev, sYest.rev);
       document.getElementById("gDayRev").textContent = rp(sToday.rev);
@@ -828,7 +785,7 @@
     }
 
     function getPalette() {
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
       return {
         text: dark ? "#94a3b8" : "#5b5486",
         grid: dark ? "rgba(148,163,184,0.10)" : "rgba(109,40,217,0.09)",
@@ -843,21 +800,22 @@
     }
 
     function buildSeries() {
-      const valid = parsedOrders.filter((o) => (o.hasMember || o.hasArea) && o.date);
-      const uniqueDays = new Set(valid.map((o) => o.day)).size;
-      const lblDays = document.getElementById("trxDaysLbl");
-      if (lblDays) lblDays.textContent = "Data hari: " + uniqueDays;
+      var valid = parsedOrders.filter(function(o) { return (o.hasMember || o.hasArea || o.amount > 0) && o.date; });
+      var daySet = {};
+      valid.forEach(function(o) { daySet[o.day] = true; });
+      var lblDays = document.getElementById("trxDaysLbl");
+      if (lblDays) lblDays.textContent = "Data hari: " + Object.keys(daySet).length;
 
-      const now = new Date(); now.setHours(0, 0, 0, 0);
-      const labels = [], revs = [], qtys = [], trxs = [];
+      var now = new Date(); now.setHours(0, 0, 0, 0);
+      var labels = [], revs = [], qtys = [], trxs = [];
 
       if (chartRange === "year") {
-        const y = now.getFullYear();
-        for (let m = 0; m < 12; m++) {
-          const d = new Date(y, m, 1);
+        var y = now.getFullYear();
+        for (var m = 0; m < 12; m++) {
+          var d = new Date(y, m, 1);
           labels.push(d.toLocaleDateString("id-ID", { month: "short" }));
-          let r = 0, q = 0, t = 0;
-          valid.forEach((o) => {
+          var r = 0, q = 0, t = 0;
+          valid.forEach(function(o) {
             if (o.date.getFullYear() === y && o.date.getMonth() === m) {
               r += o.amount; q += o.totalQty; t++;
             }
@@ -865,84 +823,70 @@
           revs.push(r); qtys.push(q); trxs.push(t);
         }
       } else {
-        const days = chartRange === "month" ? 30 : 7;
-        const map = {};
-        for (let i = days - 1; i >= 0; i--) {
-          const d = new Date(now); d.setDate(now.getDate() - i);
-          const k = dayKey(d);
-          labels.push(days === 7 ? k : d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }));
+        var days = chartRange === "month" ? 30 : 7;
+        var map = {};
+        for (var i = days - 1; i >= 0; i--) {
+          var d2 = new Date(now); d2.setDate(now.getDate() - i);
+          var k = dayKey(d2);
+          labels.push(days === 7 ? k : d2.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }));
           map[k] = { r: 0, q: 0, t: 0 };
         }
-        valid.forEach((o) => {
+        valid.forEach(function(o) {
           if (map[o.day]) { map[o.day].r += o.amount; map[o.day].q += o.totalQty; map[o.day].t++; }
         });
-        Object.keys(map).forEach((k) => {
-          revs.push(map[k].r); qtys.push(map[k].q); trxs.push(map[k].t);
+        Object.keys(map).forEach(function(k2) {
+          revs.push(map[k2].r); qtys.push(map[k2].q); trxs.push(map[k2].t);
         });
       }
 
-      const growthPct = revs.map((val, i) => {
-        if (i === 0) return 0;
-        const prev = revs[i - 1];
+      var growthPct = revs.map(function(val, idx) {
+        if (idx === 0) return 0;
+        var prev = revs[idx - 1];
         if (prev === 0) return val > 0 ? 100 : 0;
         return Number((((val - prev) / prev) * 100).toFixed(1));
       });
 
-      return { labels, revs, qtys, trxs, growthPct };
+      return { labels: labels, revs: revs, qtys: qtys, trxs: trxs, growthPct: growthPct };
     }
 
-    window.renderKrcCharts = function renderCharts() {
+    window.renderKrcCharts = function() {
       if (typeof Chart === "undefined") return;
-      const p = getPalette();
-      const s = buildSeries();
+      var p = getPalette();
+      var s = buildSeries();
 
-      const c1 = document.getElementById("comboChart");
+      var c1 = document.getElementById("comboChart");
       if (c1) {
         if (comboChart) comboChart.destroy();
         comboChart = new Chart(c1, {
           data: {
             labels: s.labels,
             datasets: [
-              {
-                type: "bar", label: "Revenue (Rp)", data: s.revs,
-                backgroundColor: p.revBg, borderColor: p.revBorder,
-                borderWidth: 1.5, borderRadius: 7, maxBarThickness: 32, yAxisID: "y"
-              },
-              {
-                type: "line", label: "Qty", data: s.qtys,
-                borderColor: p.qtyLine, backgroundColor: p.qtyLine,
-                borderWidth: 2.5, tension: 0.38, pointRadius: 3, pointHoverRadius: 5, yAxisID: "y1"
-              }
+              { type: "bar", label: "Revenue (Rp)", data: s.revs, backgroundColor: p.revBg, borderColor: p.revBorder, borderWidth: 1.5, borderRadius: 7, maxBarThickness: 32, yAxisID: "y" },
+              { type: "line", label: "Qty", data: s.qtys, borderColor: p.qtyLine, backgroundColor: p.qtyLine, borderWidth: 2.5, tension: 0.38, pointRadius: 3, yAxisID: "y1" }
             ]
           },
           options: {
             responsive: true, maintainAspectRatio: false,
             interaction: { mode: "index", intersect: false },
             plugins: {
-              legend: { labels: { color: p.text, boxWidth: 10, usePointStyle: true, font: { family: "Inter", size: 11.5, weight: "600" } } },
-              tooltip: {
-                backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10,
-                callbacks: { label: (ctx) => ctx.datasetIndex === 0 ? " Revenue: " + rp(ctx.raw) : " Qty: " + ctx.raw }
-              }
+              legend: { labels: { color: p.text, boxWidth: 10, usePointStyle: true } },
+              tooltip: { backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10, callbacks: { label: function(ctx) { return ctx.datasetIndex === 0 ? " Revenue: " + rp(ctx.raw) : " Qty: " + ctx.raw; } } }
             },
             scales: {
               x: { grid: { display: false }, ticks: { color: p.text, font: { size: 10.5 } } },
-              y: { beginAtZero: true, position: "left", grid: { color: p.grid }, ticks: { color: p.text, font: { size: 10.5 }, callback: (v) => v >= 1000 ? Math.round(v / 1000) + "K" : v } },
+              y: { beginAtZero: true, position: "left", grid: { color: p.grid }, ticks: { color: p.text, font: { size: 10.5 }, callback: function(v) { return v >= 1000 ? Math.round(v / 1000) + "K" : v; } } },
               y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, ticks: { color: p.text, precision: 0, font: { size: 10.5 } } }
             }
           }
         });
       }
 
-      const c2 = document.getElementById("trxBarChart");
+      var c2 = document.getElementById("trxBarChart");
       if (c2) {
         if (trxBarChart) trxBarChart.destroy();
         trxBarChart = new Chart(c2, {
           type: "bar",
-          data: {
-            labels: s.labels,
-            datasets: [{ label: "Transaksi", data: s.trxs, backgroundColor: p.barColor, borderColor: p.barBorder, borderWidth: 1.5, borderRadius: 6, maxBarThickness: 18 }]
-          },
+          data: { labels: s.labels, datasets: [{ label: "Transaksi", data: s.trxs, backgroundColor: p.barColor, borderColor: p.barBorder, borderWidth: 1.5, borderRadius: 6, maxBarThickness: 18 }] },
           options: {
             responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false }, tooltip: { backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10 } },
@@ -954,24 +898,18 @@
         });
       }
 
-      const c3 = document.getElementById("growthLineChart");
+      var c3 = document.getElementById("growthLineChart");
       if (c3) {
         if (growthLineChart) growthLineChart.destroy();
         growthLineChart = new Chart(c3, {
           type: "line",
-          data: {
-            labels: s.labels,
-            datasets: [{ label: "Perubahan (%)", data: s.growthPct, borderColor: p.growthLine, backgroundColor: p.growthLine, borderWidth: 2.5, tension: 0.35, pointRadius: 3.5, pointHoverRadius: 6 }]
-          },
+          data: { labels: s.labels, datasets: [{ label: "Perubahan (%)", data: s.growthPct, borderColor: p.growthLine, backgroundColor: p.growthLine, borderWidth: 2.5, tension: 0.35, pointRadius: 3.5 }] },
           options: {
             responsive: true, maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10, callbacks: { label: (ctx) => " Growth: " + (ctx.raw >= 0 ? "+" : "") + ctx.raw + "%" } }
-            },
+            plugins: { legend: { display: false }, tooltip: { backgroundColor: p.tooltipBg, padding: 10, cornerRadius: 10, callbacks: { label: function(ctx) { return " Growth: " + (ctx.raw >= 0 ? "+" : "") + ctx.raw + "%"; } } } },
             scales: {
               x: { grid: { display: false }, ticks: { color: p.text, font: { size: 10.5 } } },
-              y: { grid: { color: p.grid }, ticks: { color: p.text, font: { size: 10.5 }, callback: (v) => v + "%" } }
+              y: { grid: { color: p.grid }, ticks: { color: p.text, font: { size: 10.5 }, callback: function(v) { return v + "%"; } } }
             }
           }
         });
@@ -979,187 +917,183 @@
     };
 
     function renderClicks() {
-      const colors = ["#22d3ee", "#a78bfa", "#34d399", "#fbbf24"];
-      const merged = {};
-      DEFAULT_CLICKS.forEach((k) => { merged[k] = Number(rawClicks[k] || 0); });
-      Object.keys(rawClicks || {}).forEach((k) => {
+      var colors = ["#22d3ee", "#a78bfa", "#34d399", "#fbbf24"];
+      var merged = {};
+      DEFAULT_CLICKS.forEach(function(k) { merged[k] = Number(rawClicks[k] || 0); });
+      Object.keys(rawClicks || {}).forEach(function(k) {
         if (!(k in merged)) merged[k] = Number(rawClicks[k] || 0);
       });
 
-      const entries = Object.entries(merged);
-      const total = entries.reduce((sum, pair) => sum + pair[1], 0);
+      var keys = Object.keys(merged);
+      var total = keys.reduce(function(sum, k) { return sum + merged[k]; }, 0);
       document.getElementById("totalClicksChip").textContent = "Total klik: " + num(total);
 
-      document.getElementById("clickGrid").innerHTML = entries.map((pair, i) => {
-        const name = pair[0], cnt = pair[1];
-        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
-        const col = colors[i % colors.length];
-        return (
-          '<div class="click-card">' +
-            '<div class="click-top"><span class="click-name">' + esc(name) + '</span><span class="click-pct mono">' + pct + '%</span></div>' +
-            '<div class="click-num mono" style="color:' + col + '">' + num(cnt) + '</div>' +
-            '<div class="click-bar"><span style="width:' + pct + '%;background:' + col + '"></span></div>' +
-          '</div>'
-        );
+      var html = keys.map(function(name, i) {
+        var cnt = merged[name];
+        var pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        var col = colors[i % colors.length];
+        return '<div class="click-card">' +
+          '<div class="click-top"><span class="click-name">' + esc(name) + '</span><span class="click-pct mono">' + pct + '%</span></div>' +
+          '<div class="click-num mono" style="color:' + col + '">' + num(cnt) + '</div>' +
+          '<div class="click-bar"><span style="width:' + pct + '%;background:' + col + '"></span></div>' +
+          '</div>';
       }).join("");
+      document.getElementById("clickGrid").innerHTML = html;
     }
 
     function renderTable() {
-      const q = searchQuery.trim().toLowerCase();
-      filteredOrders = parsedOrders.filter((o) => {
-        if (!o.hasMember && !o.hasArea) return false;
-        const matchCat = currentFilter === "ALL" ||
-          (currentFilter === "MEMBER" && o.hasMember) ||
-          (currentFilter === "AREA" && o.hasArea);
-        const matchQ = !q ||
-          o.nama.toLowerCase().includes(q) ||
-          o.order.toLowerCase().includes(q) ||
-          o.metode.toLowerCase().includes(q) ||
-          o.ringkasan.toLowerCase().includes(q);
+      var q = searchQuery.trim().toLowerCase();
+      filteredOrders = parsedOrders.filter(function(o) {
+        if (!o.hasMember && !o.hasArea && o.amount <= 0) return false;
+        var matchCat = currentFilter === "ALL" || (currentFilter === "MEMBER" && o.hasMember) || (currentFilter === "AREA" && o.hasArea);
+        var matchQ = !q || o.nama.toLowerCase().indexOf(q) !== -1 || o.order.toLowerCase().indexOf(q) !== -1 || o.metode.toLowerCase().indexOf(q) !== -1 || o.ringkasan.toLowerCase().indexOf(q) !== -1;
         return matchCat && matchQ;
       });
 
-      const body = document.getElementById("orderBody");
+      var body = document.getElementById("orderBody");
       if (!filteredOrders.length) {
         body.innerHTML = '<tr><td colspan="9" class="empty">Belum ada transaksi yang sesuai.</td></tr>';
         return;
       }
 
-      body.innerHTML = filteredOrders.map((o, idx) => (
-        '<tr data-idx="' + idx + '">' +
+      body.innerHTML = filteredOrders.map(function(o, idx) {
+        var bukti = o.buktiUrl
+          ? '<a class="view-btn" href="' + esc(o.buktiUrl) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">View Bukti</a>'
+          : '<span style="color:var(--ink-3)">-</span>';
+        return '<tr data-idx="' + idx + '">' +
           '<td class="mono" style="white-space:pre-line;font-size:11.5px;color:var(--ink-2)">' + esc(fmtWaktuWIB(o.date)) + '</td>' +
           '<td class="mono" style="font-weight:700;font-size:11.5px;white-space:nowrap">' + esc(o.order) + '</td>' +
           '<td style="font-weight:700">' + esc(o.nama) + '</td>' +
           '<td><b>' + esc(o.metode) + '</b></td>' +
           '<td class="mono" style="font-weight:700">' + num(o.nmQty) + '</td>' +
           '<td class="mono" style="font-weight:700;white-space:nowrap">' + rp(o.amount) + '</td>' +
-          '<td><span class="cov-pill ' + (o.covQty > 0 ? 'has' : '') + '">' + num(o.covQty) + '</span></td>' +
-          '<td>' + (o.buktiUrl
-            ? '<a class="view-btn" href="' + esc(o.buktiUrl) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">View Bukti ↗</a>'
-            : '<span style="color:var(--ink-3)">-</span>') +
-          '</td>' +
+          '<td><span class="cov-pill ' + (o.covQty > 0 ? "has" : "") + '">' + num(o.covQty) + '</span></td>' +
+          '<td>' + bukti + '</td>' +
           '<td><div class="ringkasan-cell">' + esc(o.ringkasan) + '</div></td>' +
-        '</tr>'
-      )).join("");
+          '</tr>';
+      }).join("");
     }
 
-    async function loadData() {
-      const btn = document.getElementById("refreshBtn");
+    function loadData() {
+      var btn = document.getElementById("refreshBtn");
       btn.disabled = true;
       btn.textContent = "Loading...";
       setSyncState("loading", "Syncing...");
 
-      try {
-        const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const json = await res.json();
-        const raw = Array.isArray(json.orders) ? json.orders : [];
-        parsedOrders = raw.map(parseOrder);
-        rawClicks = json.clicks || {};
+      fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function(res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function(json) {
+          var raw = Array.isArray(json.orders) ? json.orders : [];
+          parsedOrders = raw.map(parseOrder);
+          rawClicks = json.clicks || {};
 
-        renderKPIs();
-        try { window.renderKrcCharts(); } catch (e) { console.warn("Chart error:", e); }
-        renderClicks();
-        renderTable();
+          renderKPIs();
+          try { window.renderKrcCharts(); } catch (e) {}
+          renderClicks();
+          renderTable();
 
-        const now = new Date();
-        document.getElementById("lastSync").textContent =
-          now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " +
-          now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB";
-        setSyncState("ok", "Connected");
-      } catch (err) {
-        setSyncState("error", "Offline");
-        document.getElementById("orderBody").innerHTML =
-          '<tr><td colspan="9" class="empty">Gagal memuat data. Pastikan Apps Script sudah di-deploy ulang sebagai Web App (Who has access: Anyone).</td></tr>';
-        renderKPIs();
-        try { window.renderKrcCharts(); } catch (e) {}
-        renderClicks();
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Refresh";
-      }
+          var now = new Date();
+          document.getElementById("lastSync").textContent =
+            now.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " +
+            now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB";
+          setSyncState("ok", "Connected");
+        })
+        .catch(function() {
+          setSyncState("error", "Offline");
+          document.getElementById("orderBody").innerHTML = '<tr><td colspan="9" class="empty">Gagal memuat data. Pastikan Apps Script sudah di-deploy sebagai Web App (Who has access: Anyone).</td></tr>';
+          renderKPIs();
+          try { window.renderKrcCharts(); } catch (e) {}
+          renderClicks();
+        })
+        .finally(function() {
+          btn.disabled = false;
+          btn.textContent = "Refresh";
+        });
     }
 
     function init() {
-      document.getElementById("refreshBtn").addEventListener("click", () => loadData());
+      document.getElementById("refreshBtn").addEventListener("click", loadData);
 
-      const syncRangeSegs = (range) => {
+      function syncRangeSegs(range) {
         chartRange = range;
-        document.querySelectorAll("#trendSeg button, #growthSeg button").forEach((b) => {
+        document.querySelectorAll("#trendSeg button, #growthSeg button").forEach(function(b) {
           b.classList.toggle("active", b.getAttribute("data-range") === range);
         });
         try { window.renderKrcCharts(); } catch (e) {}
-      };
-      document.getElementById("trendSeg").addEventListener("click", (e) => {
-        const b = e.target.closest("button[data-range]");
+      }
+
+      document.getElementById("trendSeg").addEventListener("click", function(e) {
+        var b = e.target.closest("button[data-range]");
         if (b) syncRangeSegs(b.getAttribute("data-range"));
       });
-      document.getElementById("growthSeg").addEventListener("click", (e) => {
-        const b = e.target.closest("button[data-range]");
+      document.getElementById("growthSeg").addEventListener("click", function(e) {
+        var b = e.target.closest("button[data-range]");
         if (b) syncRangeSegs(b.getAttribute("data-range"));
       });
 
-      document.getElementById("filterSeg").addEventListener("click", (e) => {
-        const b = e.target.closest("button[data-filter]");
+      document.getElementById("filterSeg").addEventListener("click", function(e) {
+        var b = e.target.closest("button[data-filter]");
         if (!b) return;
-        document.querySelectorAll("#filterSeg button").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll("#filterSeg button").forEach(function(x) { x.classList.remove("active"); });
         b.classList.add("active");
         currentFilter = b.getAttribute("data-filter");
         renderTable();
       });
-      document.getElementById("searchInput").addEventListener("input", (e) => {
+
+      document.getElementById("searchInput").addEventListener("input", function(e) {
         searchQuery = e.target.value;
         renderTable();
       });
 
-      const detailOverlay = document.getElementById("detailOverlay");
-      document.getElementById("orderBody").addEventListener("click", (e) => {
-        const tr = e.target.closest("tr[data-idx]");
+      var detailOverlay = document.getElementById("detailOverlay");
+      document.getElementById("orderBody").addEventListener("click", function(e) {
+        var tr = e.target.closest("tr[data-idx]");
         if (!tr) return;
-        const o = filteredOrders[Number(tr.getAttribute("data-idx"))];
+        var o = filteredOrders[Number(tr.getAttribute("data-idx"))];
         if (!o) return;
         activeOrder = o;
 
         document.getElementById("mOrder").textContent = o.order || "-";
-        document.getElementById("mWaktu").textContent = fmtWaktuWIB(o.date).replace("\n", " ");
+        document.getElementById("mWaktu").textContent = fmtWaktuWIB(o.date).split(NL).join(" ");
         document.getElementById("mNama").textContent = o.nama || "-";
         document.getElementById("mNominal").textContent = rp(o.amount);
         document.getElementById("mRingkasan").textContent = o.ringkasan || "-";
 
-        const link = document.getElementById("mBuktiLink");
+        var link = document.getElementById("mBuktiLink");
         if (o.buktiUrl) { link.href = o.buktiUrl; link.style.display = "inline-flex"; }
         else { link.style.display = "none"; }
         detailOverlay.classList.add("open");
       });
 
-      const closeModal = () => detailOverlay.classList.remove("open");
-      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-      detailOverlay.addEventListener("click", (e) => { if (e.target === detailOverlay) closeModal(); });
+      document.getElementById("modalCloseBtn").addEventListener("click", function() { detailOverlay.classList.remove("open"); });
+      detailOverlay.addEventListener("click", function(e) { if (e.target === detailOverlay) detailOverlay.classList.remove("open"); });
 
-      document.getElementById("mCopyBtn").addEventListener("click", async () => {
+      document.getElementById("mCopyBtn").addEventListener("click", function() {
         if (!activeOrder) return;
-        const txt = "NO ORDER: " + activeOrder.order + "\nNAMA: " + activeOrder.nama + "\nNOMINAL: " + rp(activeOrder.amount) + "\n\n" + activeOrder.ringkasan;
-        try {
-          await navigator.clipboard.writeText(txt);
-          const b = document.getElementById("mCopyBtn");
-          b.textContent = "Tersalin ✓";
-          setTimeout(() => b.textContent = "Salin Detail", 1400);
-        } catch (err) {
-          alert("Gagal menyalin otomatis.");
-        }
+        var txt = "NO ORDER: " + activeOrder.order + NL + "NAMA: " + activeOrder.nama + NL + "NOMINAL: " + rp(activeOrder.amount) + NL + NL + activeOrder.ringkasan;
+        navigator.clipboard.writeText(txt).then(function() {
+          var b = document.getElementById("mCopyBtn");
+          b.textContent = "Tersalin";
+          setTimeout(function() { b.textContent = "Salin Detail"; }, 1400);
+        });
       });
 
-      document.getElementById("exportBtn").addEventListener("click", () => {
-        if (!filteredOrders.length) return alert("Tidak ada data untuk diexport.");
-        const headers = ["Waktu", "No Order", "Nama", "Metode", "Qty NM", "Coverage", "Rp", "Bukti URL", "Ringkasan"];
-        const rows = [headers.join(",")].concat(filteredOrders.map((o) => [
-          fmtWaktuWIB(o.date).replace("\n", " "),
-          o.order, o.nama, o.metode, o.nmQty, o.covQty, o.amount, o.buktiUrl,
-          o.ringkasan.replace(/\r?\n/g, " | ")
-        ].map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")));
-        const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
+      document.getElementById("exportBtn").addEventListener("click", function() {
+        if (!filteredOrders.length) { alert("Tidak ada data untuk diexport."); return; }
+        var headers = ["Waktu", "No Order", "Nama", "Metode", "Qty NM", "Coverage", "Rp", "Bukti URL", "Ringkasan"];
+        var rows = [headers.join(",")].concat(filteredOrders.map(function(o) {
+          var cleanRingkasan = o.ringkasan.split(String.fromCharCode(13)).join("").split(NL).join(" | ");
+          return [
+            fmtWaktuWIB(o.date).split(NL).join(" "),
+            o.order, o.nama, o.metode, o.nmQty, o.covQty, o.amount, o.buktiUrl, cleanRingkasan
+          ].map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+        }));
+        var blob = new Blob([rows.join(NL)], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
         a.href = url;
         a.download = "krc-owner-orders-" + dayKey(new Date()) + ".csv";
         a.click();
